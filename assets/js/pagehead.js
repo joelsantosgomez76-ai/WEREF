@@ -8,6 +8,7 @@
 const PH = { scrollBound: false };
 const PH_MAIN_VIEWS = ['home', 'trainConfig', 'dailyChallenge', 'leaderboard', 'academia'];
 const PH_FORCE_INTERIOR = ['result', 'myBankResult'];
+const PH_ACADEMY_VIEWS = ['academia', 'myBank', 'myBankCategory', 'myBankForm', 'myBankTrainConfig', 'myDocs', 'myDocsPreview', 'savedBrowse'];   // llevan los estilos .ac-area
 const PH_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const PH_VIEW_LABELS = {
   home: 'Inicio', law: 'Regla', trainConfig: 'Test Personalizado', dailyChallenge: 'WEREF League', leaderboard: 'WEREF League', academia: 'Mi Academia',
@@ -64,6 +65,7 @@ function phTitle(content, v){
 
 function phEnhance(app){
   app.classList.remove('ph-main', 'ph-int');
+  app.classList.toggle('ac-area', PH_ACADEMY_VIEWS.includes(String(STATE.view)));
   if(!app.classList.contains('has-shell')) return;
   const content = app.querySelector('.shell-content');
   if(!content) return;

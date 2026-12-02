@@ -132,15 +132,21 @@ async function sendSuggestion(){
   const message = el ? el.value.trim() : '';
   if(!message){ STATE.toast = 'Escribe algo antes de enviar.'; render(); return; }
   try{
-    await supabaseClient.from('suggestions').insert({
+    const { error } = await supabaseClient.from('suggestions').insert({
       user_id: (typeof CURRENT_USER_ID !== 'undefined') ? CURRENT_USER_ID : null,
       user_email: (typeof CURRENT_USER_EMAIL !== 'undefined') ? CURRENT_USER_EMAIL : null,
       message
     });
-    STATE.toast = '¡Gracias! Hemos recibido tu sugerencia.';
+    if(error) throw error;   // Supabase no lanza excepción: sin esto se daba las gracias aunque no se hubiera guardado
   }catch(e){
+    console.warn('suggestions', e);
+    STATE.suggestDraft = message;   // se conserva el texto para reintentar
     STATE.toast = 'No se pudo enviar. Inténtalo de nuevo.';
+    render();
+    return;
   }
+  STATE.suggestDraft = '';
+  STATE.toast = '¡Gracias! Hemos recibido tu sugerencia.';
   STATE.view = 'home';
   render();
 }
@@ -2209,7 +2215,7 @@ function myBankCategoryView(){
 
   <div class="ac-search">
     ${ic('search')}
-    <input type="text" id="mybank-search" placeholder="Busca en esta categoría por palabra..." value="${esc(STATE.myBankSearch)}" maxlength="100" aria-label="Buscar en esta categoría">
+    <input type="text" id="mybank-search" placeholder="Buscar en esta categoría" value="${esc(STATE.myBankSearch)}" maxlength="100" aria-label="Buscar en esta categoría">
   </div>
 
   ${rows ? `<div class="ac-qlist">${rows}</div>` : `<div class="ac-empty">${ic('pencil')}<strong>${list.length===0 ? 'Todavía no hay preguntas en esta categoría' : 'Ninguna coincide con esa búsqueda'}</strong><span>${list.length===0 ? 'Pulsa "Añadir pregunta aquí" para crear la primera.' : 'Prueba con otra palabra.'}</span></div>`}
@@ -2647,7 +2653,7 @@ function myDocsView(){
   ` : ''}
   <div class="ac-search">
     ${ic('search')}
-    <input type="text" id="mydocs-search" placeholder="Busca en todos tus documentos y carpetas por nombre o nota..." value="${esc(STATE.myDocsSearch)}" maxlength="100" aria-label="Buscar documentos">
+    <input type="text" id="mydocs-search" placeholder="Buscar por nombre o nota" value="${esc(STATE.myDocsSearch)}" maxlength="100" aria-label="Buscar documentos">
   </div>
   `;
 
@@ -2925,7 +2931,6 @@ const MONTH_NAMES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','A
 const WEEKDAY_LETTERS = ['L','M','X','J','V','S','D'];
 
 function recentPerformanceView(){
-  const ic = (n) => shellIcon(n);
   const rows = recentPerformanceByRule(25);
   const sort = STATE.perfSort || 'rule';
   const tone = (p) => p === null ? 'none' : p >= 85 ? 'good' : p >= 60 ? 'mid' : 'bad';
@@ -2941,37 +2946,32 @@ function recentPerformanceView(){
   else if(sort === 'worst') list.sort((a, b) => (a.pct === null ? 101 : a.pct) - (b.pct === null ? 101 : b.pct));
 
   const tiles = list.map(r => `
-    <button class="pf-tile ${tone(r.pct)}" data-action="open-law" data-law="${r.rule}">
-      <div class="pf-tile-top"><span class="pf-n">R${r.rule}</span><span class="pf-pct">${r.pct === null ? '—' : r.pct + '%'}</span></div>
-      <div class="pf-name">${esc(LAW_NAMES[r.rule])}</div>
-      <div class="pf-bar"><i style="width:${r.pct === null ? 0 : r.pct}%"></i></div>
-      <div class="pf-meta">${r.total === 0 ? 'Sin datos aún' : r.total + (r.total === 1 ? ' respuesta analizada' : ' respuestas analizadas')}</div>
+    <button type="button" class="stx-tile ${tone(r.pct)}" data-action="open-law" data-law="${r.rule}">
+      <span class="stx-tile-top"><span class="stx-n">${r.rule}</span><span class="stx-acc ${tone(r.pct)}">${r.pct === null ? '—' : r.pct + '%'}</span></span>
+      <span class="stx-tile-name">${esc(LAW_NAMES[r.rule])}</span>
+      <span class="stx-bar"><i style="width:${r.pct === null ? 0 : r.pct}%"></i></span>
+      <small>${r.total === 0 ? 'Sin datos aún' : r.total + (r.total === 1 ? ' respuesta' : ' respuestas')}</small>
     </button>`).join('');
 
-  const seg = (key, label) => `<button class="${sort === key ? 'active' : ''}" data-action="perf-sort" data-sort="${key}">${label}</button>`;
+  const seg = (key, label) => `<button type="button" class="${sort === key ? 'on' : ''}" aria-pressed="${sort === key}" data-action="perf-sort" data-sort="${key}">${label}</button>`;
 
   return `
-  <button class="backbtn" data-action="home">&larr; Inicio</button>
-  <section class="lg-hero">
-    <div class="lg-hero-main">
-      <div class="home-eyebrow">Analiza tu rendimiento</div>
-      <h1>Acierto reciente</h1>
-      <p>Comprueba en qué reglas obtienes mejores resultados y cuáles necesitas reforzar. Los porcentajes se calculan sobre tus últimas 25 respuestas por regla.</p>
-    </div>
-    <div class="lg-hero-stats">
-      <div class="lg-stat"><b>${weighted === null ? '—' : weighted + '%'}</b><span>Acierto medio</span></div>
-      <div class="lg-stat"><b>${strongCount}</b><span>Reglas dominadas</span></div>
-      <div class="lg-stat"><b>${weakCount}</b><span>A reforzar</span></div>
-    </div>
-  </section>
+  <div class="rp-page stx">
+    <button class="backbtn" data-action="home">&larr; Inicio</button>
+    <section class="lg-hero ac-hero rp-hero sr-hero sr-glos">
+      <div class="rp-hero-top"><div class="home-eyebrow">Analiza tu rendimiento</div></div>
+      <div class="sr-hero-t"><h1>Acierto reciente</h1><p>Calculado sobre tus últimas 25 respuestas en cada regla.</p></div>
+      <div class="rp-stats"><div class="lg-stat"><b>${weighted === null ? '—' : weighted + '%'}</b><span>Acierto medio</span></div><div class="lg-stat"><b>${strongCount}</b><span>Dominadas</span></div><div class="lg-stat"><b>${weakCount}</b><span>A reforzar</span></div></div>
+    </section>
 
-  <div class="ac-bar">
-    <div class="st-legend" style="margin:0;"><span><i class="good"></i> 85% o más</span><span><i class="mid"></i> 60–84%</span><span><i class="bad"></i> menos de 60%</span><span><i class="none"></i> sin datos</span></div>
-    <div class="ac-seg">${seg('rule', 'Por regla')}${seg('best', 'Mejores primero')}${seg('worst', 'A reforzar primero')}</div>
+    <div class="stx-bar-row">
+      <div class="sg2-seg stx-sort" role="group" aria-label="Ordenar reglas">${seg('rule', 'Por regla')}${seg('best', 'Mejores')}${seg('worst', 'A reforzar')}</div>
+      <div class="stx-legend"><span><i class="good"></i>85% o más</span><span><i class="mid"></i>60–84%</span><span><i class="bad"></i>menos de 60%</span><span><i class="none"></i>sin datos</span></div>
+    </div>
+
+    ${withData.length === 0 ? `<p class="stx-note">Responde algunas preguntas y aquí verás cómo te va en cada regla.</p>` : ''}
+    <div class="stx-tiles">${tiles}</div>
   </div>
-
-  ${withData.length === 0 ? `<div class="st-note" style="margin-bottom:14px;">Responde algunas preguntas y aquí verás cómo te va en cada regla.</div>` : ''}
-  <div class="pf-grid">${tiles}</div>
   `;
 }
 
@@ -3250,7 +3250,6 @@ function academiaView(){
   const bankCount = bank.length;
   const savedIds = savedValidIds();
   const savedCount = savedIds.length;
-  const hasContent = docsCount>0 || bankCount>0 || savedCount>0;
 
   // Fechas válidas: algunas guardadas antiguas valen true (=1) o 0 en vez de una fecha; se ignoran.
   const validTs = (n) => (Number(n) > 1e11 ? Number(n) : 0);
@@ -3258,56 +3257,41 @@ function academiaView(){
   const docsLastTs = docsCount>0 ? lastOf(docs.map(d=>d.createdAt)) : null;
   const bankLastTs = bankCount>0 ? lastOf(bank.map(q=>q.createdAt)) : null;
   const savedLastTs = savedCount>0 ? lastOf(savedIds.map(id => savedMap[id])) : null;
-  const overallLastTs = [docsLastTs, bankLastTs, savedLastTs].filter(Boolean);
-  const overallLastText = overallLastTs.length ? formatRelativeTime(Math.max(...overallLastTs)) : null;
+  const overall = [docsLastTs, bankLastTs, savedLastTs].filter(Boolean);
+  const overallText = overall.length ? formatRelativeTime(Math.max(...overall)) : null;
 
-  const module = (cls, icon, title, desc, count, countLabel, emptyLabel, lastText, action, law) => `
-  <button class="ac-card ${cls}" data-action="${action}" ${law ? `data-law="${law}"` : ''}>
-    <div class="ac-card-top">
-      <span class="ac-card-ic">${ic(icon)}</span>
-      <div class="ac-card-count"><b>${count}</b><small>${countLabel}</small></div>
-    </div>
-    <h3>${title}</h3>
-    <p>${desc}</p>
-    <div class="ac-card-state">${count > 0 ? (lastText || '') : emptyLabel}</div>
-    <div class="ac-card-go">Entrar ${ic('chevron')}</div>
-  </button>`;
+  /* cada apartado: toda la zona superior entra; debajo, un atajo solo cuando tiene sentido */
+  const module = (cls, icon, title, desc, count, unit, state, attrs, quick) => `
+    <article class="acd-mod ${cls}">
+      <button type="button" class="acd-main" ${attrs}>
+        <span class="acd-ic">${ic(icon)}</span>
+        <span class="acd-count"><b>${count}</b><small>${unit}</small></span>
+        <span class="acd-txt"><strong>${title}</strong><span>${desc}</span></span>
+        <span class="acd-foot"><small>${state}</small><em>Entrar <i aria-hidden="true">›</i></em></span>
+      </button>
+      ${quick || ''}
+    </article>`;
 
   return `
-  <button class="backbtn" data-action="home">&larr; Inicio</button>
-  <section class="lg-hero">
-    <div class="lg-hero-main">
-      <div class="home-eyebrow">Tu espacio personal</div>
-      <h1>Mi Academia</h1>
-      <p>Organiza documentos, crea tus propios test y guarda las preguntas que quieras repasar. Todo este contenido es completamente privado y nunca se mezcla con el contenido oficial de WEREF.</p>
-      ${overallLastText ? `<div class="ac-last">${ic('clock')} Última actividad ${overallLastText}</div>` : ''}
-    </div>
-    <div class="lg-hero-stats">
-      <div class="lg-stat"><b>${docsCount}</b><span>Documentos</span></div>
-      <div class="lg-stat"><b>${bankCount}</b><span>Preguntas creadas</span></div>
-      <div class="lg-stat"><b>${savedCount}</b><span>Guardadas</span></div>
-    </div>
-  </section>
+  <div class="rp-page acd">
+    <button class="backbtn" data-action="home">&larr; Inicio</button>
+    <section class="lg-hero ac-hero rp-hero sr-hero sr-glos">
+      <div class="rp-hero-top"><div class="home-eyebrow">Tu espacio personal</div></div>
+      <div class="sr-hero-t"><h1>Mi Academia</h1><p>Tus documentos, tus propios test y las preguntas que guardas. Todo es privado.</p></div>
+      <div class="rp-stats"><div class="lg-stat"><b>${docsCount}</b><span>Documentos</span></div><div class="lg-stat"><b>${bankCount}</b><span>Creadas</span></div><div class="lg-stat"><b>${savedCount}</b><span>Guardadas</span></div></div>
+    </section>
 
-  <div class="lg-section-head"><h2>Tus herramientas</h2><span>Elige por dónde quieres empezar</span></div>
-  <div class="ac-grid">
-    ${module('docs', 'file', 'Documentos', 'Guarda reglamentos, circulares, apuntes y cualquier material de estudio.',
-      docsCount, docsCount === 1 ? 'documento' : 'documentos', 'Todavía no has subido ningún documento',
-      docsLastTs ? 'Último documento añadido ' + formatRelativeTime(docsLastTs) + '.' : '', 'mydocs-home')}
-    ${module('bank', 'pencil', 'Mis propios test', 'Crea categorías, añade preguntas y genera test completamente personalizados.',
-      bankCount, bankCount === 1 ? 'pregunta' : 'preguntas', 'Todavía no has creado ninguna pregunta',
-      bankLastTs ? 'Última pregunta creada ' + formatRelativeTime(bankLastTs) + '.' : '', 'mybank')}
-    ${module('saved', 'star', 'Preguntas guardadas', 'Accede rápidamente a todas las preguntas que has marcado para repasar más adelante.',
-      savedCount, savedCount === 1 ? 'pendiente' : 'pendientes', 'Todavía no has guardado ninguna pregunta',
-      savedLastTs ? 'Última pregunta guardada ' + formatRelativeTime(savedLastTs) + '.' : '', 'open-law', 'saved')}
-  </div>
-
-  <div class="ac-tip">
-    <span class="ac-tip-ic">${ic(hasContent ? 'award' : 'idea')}</span>
-    <div>
-      <strong>${hasContent ? 'Tu academia sigue creciendo.' : 'Continúa construyendo tu academia'}</strong>
-      <p>${hasContent ? 'Continúa añadiendo material y crea entrenamientos cada vez más personalizados.' : 'Crea tu primera categoría personalizada o añade nuevos documentos para ampliar tu biblioteca de estudio.'}</p>
+    <div class="acd-grid">
+      ${module('docs', 'file', 'Documentos', 'Reglamentos, circulares y apuntes en PDF.', docsCount, docsCount === 1 ? 'documento' : 'documentos',
+        docsCount === 0 ? 'Todavía no has subido nada' : (docsLastTs ? 'Último añadido ' + formatRelativeTime(docsLastTs) : ''), 'data-action="mydocs-home"', '')}
+      ${module('bank', 'pencil', 'Mis propios test', 'Crea categorías, escribe preguntas y examínate.', bankCount, bankCount === 1 ? 'pregunta' : 'preguntas',
+        bankCount === 0 ? 'Todavía no has creado ninguna' : (bankLastTs ? 'Última creada ' + formatRelativeTime(bankLastTs) : ''), 'data-action="mybank"',
+        bankCount > 0 ? `<button type="button" class="btn btn-secondary acd-quick" data-action="mybank-train-config">${ic('play')} Crear test con las tuyas</button>` : '')}
+      ${module('saved', 'star', 'Preguntas guardadas', 'Las que has marcado durante los test.', savedCount, savedCount === 1 ? 'guardada' : 'guardadas',
+        savedCount === 0 ? 'Todavía no has guardado ninguna' : (savedLastTs ? 'Última guardada ' + formatRelativeTime(savedLastTs) : ''), 'data-action="open-law" data-law="saved"',
+        savedCount > 0 ? `<button type="button" class="btn btn-primary acd-quick" data-action="start-quiz" data-law="saved" data-mode="short">${ic('play')} Test rápido de guardadas</button>` : '')}
     </div>
+    ${overallText ? `<p class="acd-last">${ic('clock')} Última actividad ${overallText}</p>` : ''}
   </div>
   `;
 }
@@ -4587,35 +4571,33 @@ function savedBrowseView(){
 
 function suggestFormView(){
   const ic = (n) => shellIcon(n);
-  const idea = (icon, title, text) => `<div class="sg-idea"><span class="sg-idea-ic">${ic(icon)}</span><div><strong>${title}</strong><small>${text}</small></div></div>`;
+  const idea = (icon, title, text) => `<li class="sg2-idea"><span class="sg2-idea-ic">${ic(icon)}</span><span><strong>${title}</strong><small>${text}</small></span></li>`;
   return `
-  <button class="backbtn" data-action="home">&larr; Inicio</button>
-  <section class="lg-hero">
-    <div class="lg-hero-main">
-      <div class="home-eyebrow">Ayúdanos a mejorar</div>
-      <h1>Buzón de sugerencias</h1>
-      <p>Comparte tus ideas, propuestas o funcionalidades que te gustaría ver en la plataforma. Leemos todas las sugerencias y muchas de ellas terminan convirtiéndose en nuevas mejoras.</p>
+  <div class="rp-page">
+    <button class="backbtn" data-action="home">&larr; Inicio</button>
+    <section class="lg-hero ac-hero rp-hero sr-hero sr-glos">
+      <div class="rp-hero-top"><div class="home-eyebrow">Ayúdanos a mejorar</div><span class="sr-chip sg2-chip-ic" aria-hidden="true">${ic('message')}</span></div>
+      <div class="sr-hero-t"><h1>Buzón de sugerencias</h1><p>Cuéntanos qué te gustaría ver en WEREF. Las leemos todas.</p></div>
+    </section>
+    <div class="sg2-grid">
+      <section class="sg2-card">
+        <label class="sg2-label" for="suggest-message">Tu sugerencia</label>
+        <textarea id="suggest-message" rows="7" class="sg-textarea sg2-text" placeholder="Ej.: me gustaría que hubiera un modo..." maxlength="3000">${esc(STATE.suggestDraft || '')}</textarea>
+        <div class="sg2-foot">
+          <span class="sg2-count"><b id="suggest-count">${(STATE.suggestDraft || '').length}</b> / 3000</span>
+          <button class="btn btn-primary sg2-send" data-action="send-suggestion">${ic('play')} Enviar sugerencia</button>
+        </div>
+      </section>
+      <section class="sg2-card">
+        <h2 class="sg2-label">¿Qué puedes proponer?</h2>
+        <ul class="sg2-ideas">
+          ${idea('zap', 'Nuevas funciones', 'Modos de juego o herramientas que echas de menos.')}
+          ${idea('flag', 'Errores o mejoras', 'Algo que falla o podría ser más cómodo.')}
+          ${idea('book', 'Contenido', 'Preguntas, reglas o materiales para practicar.')}
+          ${idea('message', 'Lo que quieras', 'Cualquier comentario es bienvenido.')}
+        </ul>
+      </section>
     </div>
-    <div class="lg-hero-stats sg-hero-ic"><span>${ic('message')}</span></div>
-  </section>
-
-  <div class="sg-layout">
-    <div class="tc-card">
-      <div class="tc-card-head"><span class="tc-step">${ic('pencil')}</span><div><h3>Tu sugerencia</h3><small>Cuéntanos con tus palabras qué te gustaría</small></div></div>
-      <textarea id="suggest-message" rows="7" class="sg-textarea" placeholder="Ej: me gustaría que hubiera un modo..." maxlength="3000"></textarea>
-      <div class="sg-foot">
-        <span class="sg-count"><b id="suggest-count">0</b> / 3000</span>
-        <button class="btn btn-yellow sg-send" data-action="send-suggestion">${ic('play')} Enviar sugerencia</button>
-      </div>
-    </div>
-
-    <aside class="tc-card sg-ideas">
-      <div class="tc-card-head"><span class="tc-step">${ic('idea')}</span><div><h3>¿Qué puedes proponer?</h3><small>Algunas ideas para empezar</small></div></div>
-      ${idea('zap', 'Nuevas funciones', 'Modos de juego, herramientas o ajustes que echas de menos.')}
-      ${idea('flag', 'Errores o mejoras', 'Algo que no funciona bien o que podría ser más cómodo.')}
-      ${idea('book', 'Contenido', 'Preguntas, reglas o materiales que te gustaría practicar.')}
-      ${idea('message', 'Lo que quieras', 'Cualquier comentario es bienvenido: lo leemos todo.')}
-    </aside>
   </div>
   `;
 }
@@ -4624,60 +4606,42 @@ function suggestionsAdminView(){
   const ic = (n) => shellIcon(n);
   const list = STATE.suggestions || [];
   const filter = STATE.sugFilter || 'all';
-  const count = (s) => list.filter(x => x.status === s).length;
-  const pendingCount = count('pending');
-  const plannedCount = list.filter(x => x.status === 'planned').length;
-  const doneCount = count('done');
+  const count = (s) => list.filter(x => (x.status || 'pending') === s).length;
+  const pendingCount = count('pending'), plannedCount = count('planned'), doneCount = count('done');
   const shown = filter === 'all' ? list : list.filter(x => (x.status || 'pending') === filter);
-
-  const statusChip = (status) => status==='done'
-    ? '<span class="sg-chip done">Hecho</span>'
-    : status==='planned'
-    ? '<span class="sg-chip planned">Planificado</span>'
-    : '<span class="sg-chip pending">Pendiente</span>';
+  const LABEL = { pending: 'Pendiente', planned: 'Planificado', done: 'Hecho' };
   const initial = (e) => esc(String(e || '?').trim().charAt(0).toUpperCase());
 
-  const cards = shown.map(s => `
-    <article class="sg-card">
-      <div class="sg-card-head">
-        <span class="sg-av">${initial(s.user_email)}</span>
-        <div class="sg-card-who"><strong>${esc(s.user_email || 'anónimo')}</strong><small>${new Date(s.created_at).toLocaleDateString('es-ES', { day:'numeric', month:'long', year:'numeric' })}</small></div>
-        ${statusChip(s.status)}
-      </div>
-      <div class="sg-msg">${esc(s.message)}</div>
-      <div class="sg-card-actions">
-        <div class="ac-seg">
-          <button class="${s.status==='pending'?'active':''}" data-action="suggestion-status" data-id="${s.id}" data-status="pending">Pendiente</button>
-          <button class="${s.status==='planned'?'active':''}" data-action="suggestion-status" data-id="${s.id}" data-status="planned">Planificado</button>
-          <button class="${s.status==='done'?'active':''}" data-action="suggestion-status" data-id="${s.id}" data-status="done">Hecho</button>
-        </div>
-        <button class="btn btn-ghost btn-danger-soft" data-action="suggestion-delete" data-id="${s.id}">${ic('trash')} Eliminar</button>
-      </div>
-    </article>
-  `).join('');
+  const cards = shown.map(s => {
+    const st = s.status || 'pending';
+    return `
+    <article class="sg2-item ${st}">
+      <header class="sg2-item-h">
+        <span class="sg2-av">${initial(s.user_email)}</span>
+        <span class="sg2-who"><strong>${esc(s.user_email || 'anónimo')}</strong><small>${new Date(s.created_at).toLocaleDateString('es-ES', { day:'numeric', month:'long', year:'numeric' })}</small></span>
+        <span class="sg2-st ${st}">${LABEL[st] || LABEL.pending}</span>
+      </header>
+      <p class="sg2-msg">${esc(s.message)}</p>
+      <footer class="sg2-item-f">
+        <div class="sg2-seg sg2-seg-3" role="group" aria-label="Estado">${['pending', 'planned', 'done'].map(k => `<button type="button" class="${st === k ? 'on' : ''}" aria-pressed="${st === k}" data-action="suggestion-status" data-id="${s.id}" data-status="${k}">${LABEL[k]}</button>`).join('')}</div>
+        <button type="button" class="sg2-del" data-action="suggestion-delete" data-id="${s.id}">${ic('trash')} Eliminar</button>
+      </footer>
+    </article>`;
+  }).join('');
 
-  const seg = (key, label, n) => `<button class="${filter===key?'active':''}" data-action="sug-filter" data-filter="${key}">${label} <em>${n}</em></button>`;
+  const seg = (key, label, n) => `<button type="button" class="${filter === key ? 'on' : ''}" aria-pressed="${filter === key}" data-action="sug-filter" data-filter="${key}">${label} <em>${n}</em></button>`;
 
   return `
-  <button class="backbtn" data-action="home">&larr; Inicio</button>
-  <section class="lg-hero">
-    <div class="lg-hero-main">
-      <div class="home-eyebrow">Administración</div>
-      <h1>Sugerencias recibidas</h1>
-      <p>Lo que los usuarios proponen para mejorar WEREF. Márcalas según su estado para llevar el seguimiento.</p>
-    </div>
-    <div class="lg-hero-stats">
-      <div class="lg-stat"><b>${list.length}</b><span>En total</span></div>
-      <div class="lg-stat"><b>${pendingCount}</b><span>Pendientes</span></div>
-      <div class="lg-stat"><b>${doneCount}</b><span>Hechas</span></div>
-    </div>
-  </section>
-
-  <div class="ac-bar">
-    <div class="ac-seg sg-filter">${seg('all', 'Todas', list.length)}${seg('pending', 'Pendientes', pendingCount)}${seg('planned', 'Planificadas', plannedCount)}${seg('done', 'Hechas', doneCount)}</div>
+  <div class="rp-page">
+    <button class="backbtn" data-action="home">&larr; Inicio</button>
+    <section class="lg-hero ac-hero rp-hero sr-hero sr-glos">
+      <div class="rp-hero-top"><div class="home-eyebrow">Administración</div><span class="sr-chip sg2-chip-ic" aria-hidden="true">${ic('message')}</span></div>
+      <div class="sr-hero-t"><h1>Sugerencias recibidas</h1><p>Márcalas según su estado para llevar el seguimiento.</p></div>
+      <div class="rp-stats"><div class="lg-stat"><b>${list.length}</b><span>En total</span></div><div class="lg-stat"><b>${pendingCount}</b><span>Pendientes</span></div><div class="lg-stat"><b>${doneCount}</b><span>Hechas</span></div></div>
+    </section>
+    <div class="sg2-seg sg2-filter" role="group" aria-label="Filtrar sugerencias">${seg('all', 'Todas', list.length)}${seg('pending', 'Pendientes', pendingCount)}${seg('planned', 'Planificadas', plannedCount)}${seg('done', 'Hechas', doneCount)}</div>
+    ${cards ? `<div class="sg2-list">${cards}</div>` : `<div class="sr-empty"><span class="sr-empty-ic">${ic('message')}</span><strong>${list.length === 0 ? 'Todavía no hay sugerencias' : 'No hay sugerencias con este estado'}</strong><span>${list.length === 0 ? 'Cuando los usuarios envíen alguna aparecerá aquí.' : 'Prueba con otro filtro.'}</span></div>`}
   </div>
-
-  ${cards ? `<div class="sg-list">${cards}</div>` : `<div class="ac-empty">${ic('message')}<strong>${list.length === 0 ? 'Todavía no hay sugerencias' : 'No hay sugerencias con este estado'}</strong><span>${list.length === 0 ? 'Cuando los usuarios envíen alguna aparecerá aquí.' : 'Prueba con otro filtro.'}</span></div>`}
   `;
 }
 
@@ -5546,28 +5510,22 @@ function statsView(){
   if(ranked.length < 6) strong = strong.filter(l => !weak.includes(l));
 
   const rows = laws.map(l => `
-    <button class="st-rule" data-action="open-law" data-law="${l.n}">
-      <span class="st-rule-n">${l.n}</span>
-      <span class="st-rule-main">
-        <span class="st-rule-name">${esc(LAW_NAMES[l.n])}</span>
-        <span class="st-rule-bar"><i style="width:${l.s.completionPct}%"></i></span>
+    <button type="button" class="stx-rule" data-action="open-law" data-law="${l.n}">
+      <span class="stx-n">${l.n}</span>
+      <span class="stx-rule-main">
+        <span class="stx-name">${esc(LAW_NAMES[l.n])}</span>
+        <span class="stx-prog"><span class="stx-bar"><i style="width:${l.s.completionPct}%"></i></span><small>${l.s.completionPct}%<span class="stx-sr"> completado</span></small></span>
       </span>
-      <span class="st-rule-pct">${l.s.completionPct}%</span>
-      <span class="st-acc ${l.s.attempted>0 ? tone(l.s.accuracyPct) : 'none'}">${l.s.attempted>0 ? l.s.accuracyPct + '%' : '—'}</span>
+      <span class="stx-acc ${l.s.attempted>0 ? tone(l.s.accuracyPct) : 'none'}">${l.s.attempted>0 ? l.s.accuracyPct + '%' : '—'}<span class="stx-sr"> de acierto</span></span>
     </button>`).join('');
 
-  const pill = (l) => `<button class="st-pill ${tone(l.s.accuracyPct)}" data-action="open-law" data-law="${l.n}"><b>R${l.n}</b><span>${esc(LAW_NAMES[l.n])}</span><em>${l.s.accuracyPct}%</em></button>`;
+  const pill = (l) => `<button type="button" class="stx-pill" data-action="open-law" data-law="${l.n}"><span class="stx-n">${l.n}</span><span class="stx-name">${esc(LAW_NAMES[l.n])}</span><span class="stx-acc ${tone(l.s.accuracyPct)}">${l.s.accuracyPct}%</span></button>`;
 
   const MODE = { short:'Test rápido', study25:'Modo estudio', training:'Examen personalizado', hearts:'Corazones', suddendeath:'Muerte Súbita', timeattack:'Contrarreloj', review:'Revisión' };
   const lastBars = hist.slice(-14);
-  const bars = lastBars.map(h => `<div class="st-bar" title="${new Date(h.date).toLocaleDateString('es-ES')} · ${h.pct}%"><i class="${tone(h.pct)}" style="height:${Math.max(6, h.pct)}%"></i><span>${h.pct}</span></div>`).join('');
+  const bars = lastBars.map(h => `<div class="stx-col" title="${new Date(h.date).toLocaleDateString('es-ES')} · ${h.pct}%"><small>${h.pct}</small><span><i class="${tone(h.pct)}" style="height:${Math.max(4, h.pct)}%"></i></span></div>`).join('');
   const recent = hist.slice(-5).reverse().map(h => `
-    <div class="st-test">
-      <span class="st-test-date">${new Date(h.date).toLocaleDateString('es-ES', { day:'2-digit', month:'2-digit' })}</span>
-      <span class="st-test-mode">${esc(MODE[h.mode] || 'Test')}</span>
-      <span class="st-test-score">${h.score}/${h.total}</span>
-      <span class="st-acc ${tone(h.pct)}">${h.pct}%</span>
-    </div>`).join('');
+    <li><span class="stx-date">${new Date(h.date).toLocaleDateString('es-ES', { day:'2-digit', month:'2-digit' })}</span><span class="stx-name">${esc(MODE[h.mode] || 'Test')}</span><span class="stx-score">${h.score}/${h.total}</span><span class="stx-acc ${tone(h.pct)}">${h.pct}%</span></li>`).join('');
 
   const days = [];
   for(let k = 13; k >= 0; k--){
@@ -5576,58 +5534,57 @@ function statsView(){
   }
   const activeCount = days.filter(d => d.on).length;
 
-  const kpi = (icon, val, label, sub) => `<div class="lg-sum"><span class="lg-sum-ic">${ic(icon)}</span><div><b>${val}</b><small>${label}${sub ? ' · ' + sub : ''}</small></div></div>`;
+  /* indicador; si lleva acción, es un botón con su "ver ›" */
+  const kpi = (icon, val, label, sub, attrs, go) => {
+    const inner = `<span class="stx-kpi-ic">${ic(icon)}</span><b>${val}</b><span class="stx-kpi-l">${label}</span><small>${sub}</small>${attrs ? `<em>${go} <i aria-hidden="true">›</i></em>` : ''}`;
+    return attrs ? `<button type="button" class="stx-kpi" ${attrs}>${inner}</button>` : `<div class="stx-kpi">${inner}</div>`;
+  };
+  const head = (title, sub) => `<header class="stx-head"><h2>${title}</h2><p>${sub}</p></header>`;
 
   return `
-  <button class="backbtn" data-action="home">&larr; Inicio</button>
-  <section class="lg-hero">
-    <div class="lg-hero-main">
-      <div class="home-eyebrow">Tu rendimiento</div>
-      <h1>Estadísticas</h1>
-      <p>Mira cómo avanzas regla a regla, tu evolución en los últimos tests y dónde te conviene reforzar.</p>
-    </div>
-    <div class="lg-hero-stats">
-      <div class="lg-stat"><b>${os.completionPct}%</b><span>Progreso</span></div>
-      <div class="lg-stat"><b>${os.attempted>0 ? os.accuracyPct + '%' : '—'}</b><span>Acierto</span></div>
-      <div class="lg-stat"><b>${streak}</b><span>${streak === 1 ? 'Día de racha' : 'Días de racha'}</span></div>
-    </div>
-  </section>
+  <div class="rp-page stx">
+    <button class="backbtn" data-action="home">&larr; Inicio</button>
+    <section class="lg-hero ac-hero rp-hero sr-hero sr-glos">
+      <div class="rp-hero-top"><div class="home-eyebrow">Tu rendimiento</div></div>
+      <div class="sr-hero-t"><h1>Estadísticas</h1><p>Cómo avanzas regla a regla y dónde te conviene reforzar.</p></div>
+      <div class="rp-stats"><div class="lg-stat"><b>${os.completionPct}%</b><span>Progreso</span></div><div class="lg-stat"><b>${os.attempted>0 ? os.accuracyPct + '%' : '—'}</b><span>Acierto</span></div><div class="lg-stat"><b>${streak}</b><span>${streak === 1 ? 'Día de racha' : 'Días de racha'}</span></div></div>
+    </section>
 
-  <div class="st-kpis">
-    ${kpi('check', todaysAnsweredCount(), 'Respondidas hoy')}
-    ${kpi('book', hist.length, hist.length === 1 ? 'Test realizado' : 'Tests realizados')}
-    ${kpi('target', rp ? rp.pct + '%' : '—', 'Acierto reciente', rp ? 'últimos ' + rp.count : '')}
-    ${kpi('repeat', failedCount, 'Falladas por repasar')}
-  </div>
-
-  <div class="st-layout">
-    <div class="st-main">
-      <div class="tc-card">
-        <div class="tc-card-head"><span class="tc-step">${ic('book')}</span><div><h3>Rendimiento por regla</h3><small>Progreso completado y porcentaje de acierto · pulsa una regla para practicarla</small></div></div>
-        <div class="st-legend"><span><i class="good"></i> 80% o más</span><span><i class="mid"></i> 60–79%</span><span><i class="bad"></i> menos de 60%</span></div>
-        <div class="st-rules">${rows}</div>
-      </div>
+    <div class="stx-kpis">
+      ${kpi('check', todaysAnsweredCount(), 'Respondidas hoy', 'preguntas')}
+      ${kpi('book', hist.length, hist.length === 1 ? 'Test realizado' : 'Tests realizados', 'en total')}
+      ${kpi('target', rp ? rp.pct + '%' : '—', 'Acierto reciente', rp ? 'últimas ' + rp.count + ' respuestas' : 'sin datos todavía', 'data-action="recent-performance"', 'Por regla')}
+      ${kpi('repeat', failedCount, 'Falladas', 'por repasar', failedCount > 0 ? 'data-action="open-law" data-law="failed"' : '', 'Repasar')}
     </div>
 
-    <aside class="st-side">
-      <div class="tc-card">
-        <div class="tc-card-head"><span class="tc-step">${ic('chart')}</span><div><h3>Últimos tests</h3><small>${hist.length ? 'Tu acierto en los últimos ' + lastBars.length : 'Todavía sin datos'}</small></div></div>
-        ${hist.length ? `<div class="st-bars">${bars}</div><div class="st-tests">${recent}</div>` : `<div class="st-note">Completa tu primer test para ver aquí tu evolución.</div>`}
-      </div>
+    <div class="stx-layout">
+      <section class="stx-card stx-rules-card">
+        ${head('Rendimiento por regla', 'Progreso completado y acierto. Pulsa una regla para practicarla.')}
+        <div class="stx-legend"><span><i class="good"></i>80% o más</span><span><i class="mid"></i>60–79%</span><span><i class="bad"></i>menos de 60%</span></div>
+        <div class="stx-rules">${rows}</div>
+      </section>
 
-      <div class="tc-card">
-        <div class="tc-card-head"><span class="tc-step">${ic('flame')}</span><div><h3>Constancia</h3><small>${activeCount} de los últimos 14 días con actividad</small></div></div>
-        <div class="st-days">${days.map(d => `<div class="st-day ${d.on ? 'on' : ''} ${d.today ? 'today' : ''}"><i></i><span>${d.label}</span></div>`).join('')}</div>
-      </div>
+      <aside class="stx-side">
+        <section class="stx-card">
+          ${head('Qué reforzar', 'Entre las reglas que ya has practicado.')}
+          ${ranked.length ? `
+            <div class="stx-sub">A reforzar</div><div class="stx-pills">${weak.map(pill).join('')}</div>
+            ${strong.length ? `<div class="stx-sub">Tus puntos fuertes</div><div class="stx-pills">${strong.map(pill).join('')}</div>` : ''}
+          ` : `<p class="stx-note">Responde algunas preguntas de cada regla y aquí verás cuáles dominas y cuáles reforzar.</p>`}
+        </section>
 
-      <div class="tc-card">
-        <div class="tc-card-head"><span class="tc-step">${ic('zap')}</span><div><h3>Qué reforzar</h3><small>Entre las reglas que ya has practicado</small></div></div>
-        ${ranked.length ? `
-          <div class="st-sub">A reforzar</div>${weak.map(pill).join('')}
-          ${strong.length ? `<div class="st-sub">Tus puntos fuertes</div>${strong.map(pill).join('')}` : ''}
-        ` : `<div class="st-note">Responde algunas preguntas de cada regla y aquí verás cuáles dominas y cuáles reforzar.</div>`}
-      </div>
-    </aside>
+        <section class="stx-card">
+          ${head('Últimos tests', hist.length ? (lastBars.length === 1 ? 'Tu acierto en el último test.' : 'Tu acierto en los últimos ' + lastBars.length + '.') : 'Todavía sin datos.')}
+          ${hist.length ? `<div class="stx-chart" role="img" aria-label="Porcentaje de acierto de tus últimos tests, del más antiguo al más reciente: ${lastBars.map(h => h.pct + '%').join(', ')}">${bars}</div><ul class="stx-tests">${recent}</ul>` : `<p class="stx-note">Completa tu primer test para ver aquí tu evolución.</p>`}
+        </section>
+
+        <section class="stx-card">
+          ${head('Constancia', `${activeCount} de los últimos 14 días con actividad.`)}
+          <div class="stx-days">${days.map(d => `<div class="stx-day ${d.on ? 'on' : ''} ${d.today ? 'today' : ''}"><i></i><span>${d.label}</span></div>`).join('')}</div>
+          <button type="button" class="btn btn-secondary stx-more" data-action="streak-calendar">${ic('flame')} Ver Mi preparación</button>
+        </section>
+      </aside>
+    </div>
   </div>
   `;
 }
@@ -5769,7 +5726,7 @@ function bindEvents(){
     const autoGrow = () => { suggestMessage.style.height = 'auto'; suggestMessage.style.height = suggestMessage.scrollHeight + 'px'; };
     autoGrow();
     const sgCount = document.getElementById('suggest-count');
-    suggestMessage.addEventListener('input', () => { autoGrow(); if(sgCount) sgCount.textContent = suggestMessage.value.length; });
+    suggestMessage.addEventListener('input', () => { autoGrow(); STATE.suggestDraft = suggestMessage.value; if(sgCount) sgCount.textContent = suggestMessage.value.length; });
   }
 
   const mybankSearch = document.getElementById('mybank-search');
