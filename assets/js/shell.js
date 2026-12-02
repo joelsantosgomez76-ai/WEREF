@@ -90,7 +90,7 @@ function shellNavItems(){
   const academiaTotal = Object.keys(STATE.storage.saved || {}).length;
   const main = [
     { id: 'home', label: 'Inicio', icon: 'home', action: 'home' },
-    { id: 'reglas', label: 'Crear test', icon: 'book', action: 'train-config' },
+    { id: 'reglas', label: 'Test Personalizado', icon: 'book', action: 'train-config' },
     { id: 'league', label: 'WEREF League', icon: 'trophy', action: 'dailyChallenge' },
     { id: 'academia', label: 'Mi Academia', icon: 'folder', action: 'academia', badge: academiaTotal || 0 },
     { id: 'stats', label: 'Estadísticas', icon: 'chart', action: 'stats' },

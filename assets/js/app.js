@@ -3390,7 +3390,7 @@ function ihSkeleton(){
       <div class="ih-head">${sk('', 'width:160px;height:26px;')}</div>
       <div class="ih-today">
         <div class="ih-td-main" style="cursor:default;">${sk('', 'width:34px;height:34px;')}${sk('', 'width:45%;height:12px;')}${sk('', 'width:70%;height:28px;')}${sk('', 'width:60%;height:12px;')}${sk('', 'width:100%;height:48px;border-radius:12px;margin-top:12px;')}</div>
-        <div class="ih-td-side">${[1, 2].map(() => `<div class="ih-td-c" style="cursor:default;">${sk('', 'width:34px;height:34px;')}${sk('', 'width:50%;height:26px;')}${sk('', 'width:70%;height:12px;')}</div>`).join('')}</div>
+        <div class="ih-td-side">${[1].map(() => `<div class="ih-td-c" style="cursor:default;">${sk('', 'width:34px;height:34px;')}${sk('', 'width:50%;height:26px;')}${sk('', 'width:70%;height:12px;')}</div>`).join('')}</div>
       </div>
     </section>
     <section class="ih-section ih-s-rules">
@@ -3527,11 +3527,6 @@ function homeView(){
       <span class="ih-td-title">${title}</span><span class="ih-td-sub">${sub}</span>
       <span class="btn btn-primary ih-td-go">Empezar</span>
     </button>`;
-  const cardRepaso = `<button type="button" class="ih-td-c" data-action="open-law" data-law="failed">
-      <span class="ih-td-top">${tdIc('repeat')}<span class="ih-td-eyebrow">Sala de Repaso</span></span>
-      <span class="ih-td-big">${failed}</span>
-      <span class="ih-td-lab">por repasar</span>
-    </button>`;
   const cardQuick = `<button type="button" class="ih-td-c" data-action="start-daily-goal" data-count="10">
       <span class="ih-td-top">${tdIc('zap')}<span class="ih-td-eyebrow">Test rápido</span></span>
       <span class="ih-td-big">10</span>
@@ -3561,11 +3556,7 @@ function homeView(){
         <span class="ih-td-title">Regla 1 · ${esc(LAW_SHORT[1])}</span><span class="ih-td-sub">Estudia una regla y practícala</span>
         <span class="btn btn-primary ih-td-go">Empezar</span>
       </button>`;
-    sideCards = [cardQuick, `<button type="button" class="ih-td-c" data-action="train-config">
-        <span class="ih-td-top">${tdIc('wand')}<span class="ih-td-eyebrow">Crear test</span></span>
-        <span class="ih-td-big ih-td-big-s">A tu medida</span>
-        <span class="ih-td-lab">Elige reglas y tiempo</span>
-      </button>`];
+    sideCards = [cardQuick];
   } else if(!goalDone){
     mainCard = `<button type="button" class="ih-td-main" data-action="start-daily-goal" data-count="10">
         <span class="ih-td-top">${tdIc('zap')}<span class="ih-td-eyebrow">Reto del día</span></span>
@@ -3574,17 +3565,17 @@ function homeView(){
         <span class="ih-td-sub">${today === 0 ? 'Empieza con un test rápido de 10 preguntas' : 'Sigue con un test rápido de 10 preguntas'}</span>
         <span class="btn btn-primary ih-td-go">Empezar</span>
       </button>`;
-    sideCards = [failed > 0 ? cardRepaso : cardQuick, cardWeak];
+    sideCards = [cardWeak];
   } else if(weak){
     mainCard = `<button type="button" class="ih-td-main" data-action="start-quiz" data-law="${weak.rule}" data-mode="short">
         <span class="ih-td-top">${tdIc('target')}<span class="ih-td-eyebrow">Punto débil</span></span>
         <span class="ih-td-title">Mejora la Regla ${weak.rule}</span><span class="ih-td-sub">${esc(LAW_SHORT[weak.rule])} · 10 preguntas</span>
         <span class="btn btn-primary ih-td-go">Empezar</span>
       </button>`;
-    sideCards = [failed > 0 ? cardRepaso : cardQuick, cardDone];
+    sideCards = [cardDone];
   } else {
     mainCard = quickCardMain('Test rápido', '10 preguntas', 'Sin punto débil por ahora: practica un poco de todo');
-    sideCards = [cardRepaso, cardDone];
+    sideCards = [cardDone];
   }
   const cmStrip = cmOpen > 0 ? `<button type="button" class="ih-td-cm" data-action="committee-open">
       <span class="ih-td-ic">${ic('users')}</span>
@@ -3625,7 +3616,7 @@ function homeView(){
     <div class="ih-modes">
       <button class="ih-mode ih-mode-var" data-action="open-law" data-law="hard"><span class="ih-mode-ic">${ic('shield')}</span><strong>Sala VAR</strong><span>Las preguntas más difíciles de la plataforma.</span></button>
       <button class="ih-mode" data-action="open-law" data-law="glossary"><span class="ih-mode-ic">${ic('glossary')}</span><strong>Glosario</strong><span>Términos y definiciones de las Reglas de Juego.</span></button>
-      <button class="ih-mode" data-action="train-config"><span class="ih-mode-ic">${ic('settings')}</span><strong>Test personalizado</strong><span>Elige reglas, número de preguntas, tiempo y modo.</span></button>
+      <button class="ih-mode ih-mode-rep" data-action="open-law" data-law="failed"><span class="ih-mode-ic">${ic('repeat')}</span><strong>Sala de Repaso</strong><span>Las preguntas que has fallado, hasta que las domines.</span><em>${isNew || failed === 0 ? 'Nada pendiente' : failed + ' por repasar'}</em></button>
     </div>
   </section>`;
 
@@ -3703,108 +3694,78 @@ function ruleView(law){
   `;
 }
 
+/* ---------------- SALAS ESPECIALES (VAR, Glosario, Repaso, Guardadas) ----------------
+   Misma estructura que la página de una regla: cabecera oscura con cifras, avance, test rápido destacado y dos opciones.
+   Los botones lanzan exactamente las mismas acciones de siempre. */
 function lawMenuView(){
   const ic = (n) => shellIcon(n);
   const law = STATE.lawId;
+  if(typeof law === 'number') return ruleView(law);
   const s = lawStats(law);
-  const scopeIds = questionsForLaw(law).map(q=>q.id);
-  const isHard = law === 'hard';
-  const isFailed = law === 'failed';
-  const isGlossary = law === 'glossary';
-  const isAssistants = law === 'assistants';
-  const isSaved = law === 'saved';
-  const isRule = typeof law === 'number';
-  if(isRule) return ruleView(law);
+  const isHard = law === 'hard', isFailed = law === 'failed', isGlossary = law === 'glossary', isAssistants = law === 'assistants', isSaved = law === 'saved';
   const backAction = isSaved ? 'academia' : 'home';
-  const backLabel = isSaved ? '&larr; Mi Academia' : '&larr; Todas las reglas';
+  const backLabel = isSaved ? '&larr; Mi Academia' : '&larr; Inicio';
   const acc = s.attempted > 0 ? s.accuracyPct + '%' : '—';
-  const crown = isRule ? ((STATE.storage.crownLevels || {})[law] || 0) : 0;
+  const failedN = isFailed ? s.total : questionsForLaw(law).filter(isFailedQuestion).length;
 
-  let theme = '', eyebrow, title, desc, stats;
+  let cls, eyebrow, chip, title, desc, stats, scopeOf;
   if(isHard){
-    theme = 'th-var'; eyebrow = 'Sala VAR · Modo difícil'; title = 'Sala VAR';
+    cls = 'sr-var'; eyebrow = 'Modo difícil'; chip = 'VAR'; title = 'Sala VAR';
     desc = 'Las preguntas más difíciles de toda la plataforma. ¿Estás a la altura?';
-    stats = [[s.completionPct + '%', 'Progreso'], [acc, 'Acierto']];
-  } else if(isFailed){
-    theme = 'th-failed'; eyebrow = 'Sala de Repaso · Preguntas falladas'; title = 'Sala de Repaso';
-    desc = s.total > 0 ? 'Tienes preguntas pendientes de repasar. ¡A por ellas!' : 'Nada pendiente. Sigue haciendo tests y aquí aparecerán las que falles.';
-    stats = [[s.total, 'Pendientes'], [acc, 'Acierto'], ['3', 'Aciertos para salir']];
+    stats = [[s.completionPct + '%', 'Progreso'], [acc, 'Acierto'], [failedN, 'Fallos']]; scopeOf = ' difíciles';
   } else if(isGlossary){
-    eyebrow = 'Glosario IFAB'; title = 'Preguntas Glosario';
+    cls = 'sr-glos'; eyebrow = 'IFAB'; chip = 'A–Z'; title = 'Glosario';
     desc = 'Términos y definiciones de las Reglas de Juego.';
-    stats = [[s.completionPct + '%', 'Progreso'], [acc, 'Acierto']];
-  } else if(isAssistants){
-    theme = 'th-assist'; eyebrow = 'Sala especial'; title = 'Árbitros Asistentes';
-    desc = s.total > 0 ? 'Preguntas específicas para árbitros asistentes.' : 'Estamos preparando las preguntas de Árbitros Asistentes.';
-    stats = [[s.completionPct + '%', 'Progreso'], [acc, 'Acierto']];
+    stats = [[s.completionPct + '%', 'Progreso'], [acc, 'Acierto'], [failedN, 'Fallos']]; scopeOf = ' del glosario';
+  } else if(isFailed){
+    cls = 'sr-fail'; eyebrow = 'Preguntas falladas'; chip = '×3'; title = 'Sala de Repaso';
+    desc = s.total > 0 ? 'Tienes preguntas pendientes de repasar. ¡A por ellas!' : 'Nada pendiente. Sigue haciendo tests y aquí aparecerán las que falles.';
+    stats = [[s.total, 'Pendientes'], [acc, 'Acierto'], ['3', 'Para salir']]; scopeOf = ' de tus falladas';
   } else if(isSaved){
-    eyebrow = 'Mi Academia · Privado'; title = 'Preguntas guardadas';
-    desc = 'Todas las preguntas que has marcado para repasar más adelante.';
-    stats = [[s.total, s.total === 1 ? 'Guardada' : 'Guardadas'], [s.completionPct + '%', 'Repasado'], [acc, 'Acierto']];
+    cls = 'sr-saved'; eyebrow = 'Mi Academia · Privado'; chip = ''; title = 'Preguntas guardadas';
+    desc = 'Las preguntas que has marcado para repasar más adelante.';
+    stats = [[s.total, s.total === 1 ? 'Guardada' : 'Guardadas'], [s.completionPct + '%', 'Repasado'], [acc, 'Acierto']]; scopeOf = ' de tu lista';
   } else {
-    eyebrow = 'Regla ' + law + ' · IFAB'; title = esc(LAW_NAMES[law]);
-    desc = 'Preguntas de esta regla para practicar a tu ritmo.';
-    stats = [[s.completionPct + '%', 'Progreso'], [acc, 'Acierto'], [crown + '/4', 'Corona']];
+    cls = 'sr-assist'; eyebrow = 'Sala especial'; chip = ''; title = isAssistants ? 'Árbitros Asistentes' : 'Sala especial';
+    desc = s.total > 0 ? 'Preguntas específicas para árbitros asistentes.' : 'Estamos preparando las preguntas de Árbitros Asistentes.';
+    stats = [[s.completionPct + '%', 'Progreso'], [acc, 'Acierto'], [failedN, 'Fallos']]; scopeOf = ' de árbitros asistentes';
   }
-  const hero = acHero(eyebrow, title, desc, stats).replace('class="lg-hero ac-hero', 'class="lg-hero ac-hero ' + theme);
+  const hero = `<section class="lg-hero ac-hero rp-hero sr-hero ${cls}">
+    <div class="rp-hero-top"><div class="home-eyebrow">${eyebrow}</div>${chip ? `<span class="sr-chip" aria-hidden="true">${chip}</span>` : ''}</div>
+    <div class="sr-hero-t"><h1>${title}</h1><p>${desc}</p></div>
+    <div class="rp-stats">${stats.map(x => `<div class="lg-stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+  </section>`;
+  const back = `<button class="backbtn" data-action="${backAction}">${backLabel}</button>`;
 
-  if(isFailed && s.total===0){
-    return `
-    <button class="backbtn" data-action="${backAction}">${backLabel}</button>
-    ${hero}
-    <div class="ac-empty">${ic('check')}<strong>¡Nada pendiente!</strong><span>No tienes ninguna pregunta fallada ahora mismo. Sigue haciendo tests y, si fallas alguna, aparecerá aquí para que la repases.</span></div>
-    `;
-  }
-  if(isAssistants && s.total===0){
-    return `
-    <button class="backbtn" data-action="${backAction}">${backLabel}</button>
-    ${hero}
-    <div class="ac-empty">${ic('clock')}<strong>Próximamente</strong><span>En cuanto estén listas las preguntas de Árbitros Asistentes podrás practicar aquí.</span></div>
-    `;
-  }
-  if(isSaved && s.total===0){
-    return `
-    <button class="backbtn" data-action="${backAction}">${backLabel}</button>
-    ${hero}
-    <div class="ac-empty">${ic('star')}<strong>Todavía no has guardado ninguna pregunta</strong><span>Pulsa "Guardar en Mi Lista" durante un test para añadirla aquí.</span></div>
-    `;
-  }
+  const empty = (icon, head, text) => `<div class="rp-page">${back}${hero}<div class="sr-empty"><span class="sr-empty-ic">${ic(icon)}</span><strong>${head}</strong><span>${text}</span></div></div>`;
+  if(isFailed && s.total === 0) return empty('check', '¡Nada pendiente!', 'No tienes ninguna pregunta fallada ahora mismo. Sigue haciendo tests y, si fallas alguna, aparecerá aquí para que la repases.');
+  if(isAssistants && s.total === 0) return empty('clock', 'Próximamente', 'En cuanto estén listas las preguntas de Árbitros Asistentes podrás practicar aquí.');
+  if(isSaved && s.total === 0) return empty('star', 'Todavía no has guardado ninguna pregunta', 'Pulsa «Guardar en Mi Lista» durante un test para añadirla aquí.');
 
-  const scopeOf = isHard?' del banco de difíciles':isFailed?' de tus falladas':isGlossary?' del glosario':isAssistants?' de árbitros asistentes':isSaved?' de tu lista':' de esta regla';
-  const opt = (cls, icon, tag, title, sub, text, attrs) => `
-    <button class="ac-card lw-card ${cls}" ${attrs}>
-      <div class="ac-card-top">
-        <span class="ac-card-ic">${ic(icon)}</span>
-        <span class="lw-tag">${tag}</span>
-      </div>
-      <h3>${title}</h3>
-      <p><strong>${sub}</strong><br>${text}</p>
-      <div class="ac-card-go">Empezar ${ic('chevron')}</div>
-    </button>`;
+  const progress = isFailed ? '' : `<div class="sr-prog">
+      <div class="sr-prog-t"><span>${isSaved ? 'Repasadas' : 'Preguntas vistas'}</span><b>${s.attempted} de ${s.total}</b></div>
+      <div class="sr-bar" role="progressbar" aria-valuenow="${s.completionPct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${s.completionPct}%"></i></div>
+    </div>`;
+  const note = isFailed ? `<div class="sr-note">${ic('repeat')}<span>Cada pregunta sale de la sala al acertarla <b>3 veces seguidas</b>. Si la vuelves a fallar, el contador empieza de nuevo.</span></div>` : '';
 
   return `
-  <button class="backbtn" data-action="${backAction}">${backLabel}</button>
-  ${hero}
-
-  ${isFailed ? `<div class="lw-note">${ic('repeat')}<div>Todas las preguntas que falles se añadirán automáticamente a la Sala de Repaso. Solo desaparecerán cuando las aciertes 3 veces consecutivas; si vuelves a fallar una, el contador empezará de nuevo.</div></div>` : ''}
-
-  <div class="lg-section-head"><h2>¿Cómo quieres practicar?</h2><span>Elige un modo para empezar</span></div>
-  <div class="ac-grid">
-    ${opt('lw-quick', 'zap', 'Más utilizado', 'Test rápido', 'Empieza a practicar en segundos.', `Responde 10 preguntas aleatorias${scopeOf} sin necesidad de configurar ninguna opción.`, `data-action="start-quiz" data-law="${law}" data-mode="short"`)}
-    ${opt('lw-study', 'book', 'Recomendado', 'Modo estudio', 'Aprende mientras practicas.', `Realiza un test de 25 preguntas aleatorias${scopeOf}, con la explicación y la respuesta correcta después de cada una.`, `data-action="start-quiz" data-law="${law}" data-mode="study25"`)}
-    ${opt('lw-custom', 'wand', 'Personalizable', 'Test personalizado', 'Crea un entrenamiento a tu medida.', 'Elige el número de preguntas, activa el cronómetro y selecciona el modo Estudio o Examen para adaptar la sesión.', `data-action="train-config-scoped" data-law="${law}"`)}
+  <div class="rp-page">
+    ${back}
+    ${hero}
+    ${progress}
+    ${note}
+    <section class="rp-actions" aria-label="Cómo quieres practicar">
+      <button class="rp-quick" data-action="start-quiz" data-law="${law}" data-mode="short">
+        <span class="rp-quick-txt"><span class="rp-tag">Más utilizado</span><strong>Test rápido · 10 preguntas</strong><small>Preguntas${scopeOf} al azar, sin configurar nada.</small></span>
+        <span class="btn btn-primary rp-quick-go">${ic('play')} Empezar</span>
+      </button>
+      <div class="rp-sec">
+        <button class="rp-card" data-action="start-quiz" data-law="${law}" data-mode="study25"><span class="rp-card-ic">${ic('book')}</span><strong>Modo estudio · 25 preguntas</strong><small>Con la respuesta y la explicación después de cada una.</small></button>
+        <button class="rp-card" data-action="train-config-scoped" data-law="${law}"><span class="rp-card-ic">${ic('settings')}</span><strong>Test personalizado</strong><small>Elige número de preguntas, tiempo y tipo de test.</small></button>
+      </div>
+    </section>
+    ${isSaved ? `<button class="sr-link" data-action="saved-browse"><span class="rp-card-ic">${ic('eye')}</span><span><strong>Ver tus guardadas</strong><small>Repásalas de una en una, con la respuesta y la explicación</small></span><span aria-hidden="true">›</span></button>` : ''}
   </div>
-
-  ${isSaved ? `<div class="lw-extras">
-    <button class="lw-extra" data-action="saved-browse"><span class="lw-extra-ic">${ic('eye')}</span><span><strong>Ver tus guardadas</strong><small>Repásalas de una en una, con la respuesta y explicación</small></span><span class="ac-folder-go">${ic('chevron')}</span></button>
-  </div>` : ''}
-
-  ${(!isHard && !isFailed && !isGlossary && !isAssistants && !isSaved && s.attempted>0) ? `
-  <div class="lw-reset">
-    <div><strong>Reiniciar progreso de esta regla</strong><small>Borra tus aciertos/fallos solo de esta regla. No afecta a las demás ni a tus puntos, rango, racha o insignias.</small></div>
-    <button class="btn btn-ghost btn-danger-soft" data-action="reset-law-progress" data-law="${law}">${ic('repeat')} Reiniciar</button>
-  </div>
-  ` : ''}
   `;
 }
 
@@ -4530,7 +4491,7 @@ function trainConfigView(){
   <div class="ct-page">
   <button class="backbtn" data-action="${backAction}" data-law="${backData}">&larr; ${backLabel}</button>
   <header class="ct-hero">
-    <div class="home-eyebrow">${scopeName ? 'Test personalizado' : 'Crear test'}</div>
+    <div class="home-eyebrow">Test Personalizado</div>
     <h1>${scopeName ? esc(scopeName) : 'Diseña tu examen'}</h1>
     <p>Elige cuántas preguntas, el tiempo y las reglas. Se genera un test aleatorio y puedes moverte entre preguntas hasta finalizarlo.</p>
   </header>
