@@ -96,6 +96,10 @@ async function mfaGate(){
   const listed = await bootTimeout(supabaseClient.auth.mfa.listFactors(), 8000, 'leer tus factores de verificación');
   const factor = listed && listed.data && listed.data.totp && listed.data.totp[0];
   if(!factor) return;
+  /* Mientras se pide el código, nada más puede repintar la pantalla (render() lo respeta). Antes, al salir a la app de
+     verificación y volver, el aviso de "cambio de rol" repintaba la app entera encima: se entraba sin verificar (aal1),
+     con lo de administración bloqueado y sin poder escribir el código. */
+  window.__mfaGate = true;
   await new Promise(function(resolve){
     document.getElementById('app').innerHTML = `
       <div style="max-width:380px; margin:70px auto; padding:0 16px;">
@@ -122,6 +126,7 @@ async function mfaGate(){
         if(ch.error) throw ch.error;
         const v = await supabaseClient.auth.mfa.verify({ factorId: factor.id, challengeId: ch.data.id, code: code });
         if(v.error) throw v.error;
+        window.__mfaGate = false;
         resolve();
       }catch(e){
         err.textContent = 'Código incorrecto o caducado. Prueba con el siguiente.'; err.style.display = 'block'; btn.disabled = false;

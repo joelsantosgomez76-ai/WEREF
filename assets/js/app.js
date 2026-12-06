@@ -1776,6 +1776,7 @@ function ringSVG(pct, size=64, stroke=6, color='#FF6A2B'){
 
 /* ---------------- RENDER ---------------- */
 function render(){
+  if(window.__mfaGate) return;   // se está pidiendo el código de verificación: no repintar encima (ver app-boot.js)
   const app = document.getElementById('app');
   const active = document.activeElement;
   let focusId = null, selStart = null, selEnd = null;
@@ -6173,6 +6174,7 @@ function onAction(e){
 /* Si el maestro cambia tu rol mientras tienes la web abierta, al volver a la pestaña se actualiza solo. */
 document.addEventListener('visibilitychange', async () => {
   if(document.visibilityState !== 'visible') return;
+  if(window.__mfaGate) return;   // todavía sin verificar el código: con la sesión a medias el rol saldría mal
   if(typeof CURRENT_USER_EMAIL === 'undefined' || !CURRENT_USER_EMAIL) return;
   const before = userRole();
   await loadUserRole();
