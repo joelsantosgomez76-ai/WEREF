@@ -120,7 +120,7 @@
 .cx-steps li > span:only-child{align-self:center;}
 
 .cx-fig{margin:var(--w-s6) 0;}
-.cx-fig svg{display:block; width:100%; max-width:34rem; height:auto;}
+.cx-fig svg,.cx-fig img{display:block; width:100%; max-width:34rem; height:auto;}
 .cx-fig figcaption{margin-top:var(--w-s3); font-size:.9375rem; color:var(--w-text-2); line-height:1.5;}
 .fg-bg{fill:var(--w-pitch);}
 .fg-l line,.fg-l rect,.fg-l path{stroke:#D5D8DF; stroke-width:1.6;}
@@ -251,7 +251,7 @@
 .cx-caso span{line-height:1.55;}
 
 .cx-scenes-g{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--w-s4);}
-.cx-fig.cx-scenes svg{max-width:none;}
+.cx-fig.cx-scenes svg,.cx-fig.cx-scenes img{max-width:none;}
 .cx-scene p{margin:.55rem 0 0 !important; font-size:.9375rem; line-height:1.45; color:var(--w-text-2);}
 .fg-off{stroke:var(--w-yellow); stroke-width:1.6; stroke-dasharray:6 5;}
 .fg-gk{fill:var(--w-orange); stroke:#14161B; stroke-width:2;}

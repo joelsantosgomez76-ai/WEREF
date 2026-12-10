@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 190" width="460" height="190" role="img" aria-labelledby="fva-t fva-d">
+<style><![CDATA[
+.fg-bg{fill:#14161B;}
+.fg-l line,.fg-l rect,.fg-l path{stroke:#D5D8DF; stroke-width:1.6;}
+.fg-goal{fill:#FFC83D;}
+.fg-dot{fill:#FFC83D;}
+.fg-d line{stroke:#FFC83D; stroke-width:1.4;}
+.fg-t text{fill:#FFC83D; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-off{stroke:#FFC83D; stroke-width:1.6; stroke-dasharray:6 5;}
+.fg-gk{fill:#FF6A2B; stroke:#14161B; stroke-width:2;}
+.fg-dfn{fill:#D5D8DF; stroke:#14161B; stroke-width:2;}
+.fg-a{fill:#FFC83D; stroke:#14161B; stroke-width:2;}
+.fg-ring{fill:none; stroke:#FFC83D; stroke-width:1.5; opacity:.55;}
+.fg-ball{fill:#fff; stroke:#14161B; stroke-width:1.5;}
+.fg-arrow{fill:none; stroke:#8E93A0; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.fg-body *{fill:#FFC83D;}
+.fg-arm line{stroke:#5B606C; stroke-width:9; stroke-linecap:round;}
+.fg-t .fg-s{fill:#D5D8DF; font:600 10.5px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-t .fg-mute{fill:#9BA0AC;}
+.fg-t .fg-big{fill:#fff; font:700 22px Oswald,'Arial Narrow','Roboto Condensed',sans-serif;}
+.fg-t .fg-ink{fill:#1A1400; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+]]></style>
+    <title id="fva-t">Cómo funciona la ventaja</title>
+    <desc id="fva-d">Línea de tiempo: se comete una infracción y el árbitro deja seguir el juego. Si en ese momento o en unos pocos segundos el equipo que la sufrió saca provecho, el juego sigue. Si no, el árbitro sanciona la infracción original.</desc>
+    <rect class="fg-bg" width="460" height="190" rx="14"/>
+    <line x1="40" y1="100" x2="250" y2="100" stroke="#FFC83D" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M250 100 L296 62" fill="none" stroke="#FFC83D" stroke-width="2"/>
+    <path d="M250 100 L296 138" fill="none" stroke="#8E93A0" stroke-width="2"/>
+    <circle class="fg-gk" cx="62" cy="100" r="9"/>
+    <circle cx="250" cy="100" r="6" fill="#F4F2EA"/>
+    <g class="fg-t">
+      <text x="14" y="28">La ventaja</text>
+      <text x="62" y="128" text-anchor="middle" class="fg-s">infracción</text>
+      <text x="156" y="90" text-anchor="middle" class="fg-s">unos segundos</text>
+      <text x="304" y="60">hay ventaja:</text>
+      <text x="304" y="76" class="fg-s">el juego sigue</text>
+      <text x="304" y="140" class="fg-s">no llega: se sanciona</text>
+      <text x="304" y="156" class="fg-s">la infracción original</text>
+    </g>
+  </svg>

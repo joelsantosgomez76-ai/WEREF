@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 236" width="460" height="236" role="img" aria-labelledby="feq-t feq-d">
+<style><![CDATA[
+.fg-bg{fill:#14161B;}
+.fg-l line,.fg-l rect,.fg-l path{stroke:#D5D8DF; stroke-width:1.6;}
+.fg-goal{fill:#FFC83D;}
+.fg-dot{fill:#FFC83D;}
+.fg-d line{stroke:#FFC83D; stroke-width:1.4;}
+.fg-t text{fill:#FFC83D; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-off{stroke:#FFC83D; stroke-width:1.6; stroke-dasharray:6 5;}
+.fg-gk{fill:#FF6A2B; stroke:#14161B; stroke-width:2;}
+.fg-dfn{fill:#D5D8DF; stroke:#14161B; stroke-width:2;}
+.fg-a{fill:#FFC83D; stroke:#14161B; stroke-width:2;}
+.fg-ring{fill:none; stroke:#FFC83D; stroke-width:1.5; opacity:.55;}
+.fg-ball{fill:#fff; stroke:#14161B; stroke-width:1.5;}
+.fg-arrow{fill:none; stroke:#8E93A0; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.fg-body *{fill:#FFC83D;}
+.fg-arm line{stroke:#5B606C; stroke-width:9; stroke-linecap:round;}
+.fg-t .fg-s{fill:#D5D8DF; font:600 10.5px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-t .fg-mute{fill:#9BA0AC;}
+.fg-t .fg-big{fill:#fff; font:700 22px Oswald,'Arial Narrow','Roboto Condensed',sans-serif;}
+.fg-t .fg-ink{fill:#1A1400; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+]]></style>
+    <title id="feq-t">Equipamiento obligatorio del jugador</title>
+    <desc id="feq-d">Lista de las cinco prendas obligatorias: camiseta con mangas, pantalones cortos, medias, espinilleras cubiertas por las medias y calzado de fútbol. Se permite equipamiento protector que no sea peligroso, como guantes o rodilleras blandas.</desc>
+    <rect class="fg-bg" width="460" height="236" rx="14"/>
+    <circle class="fg-a" cx="30" cy="62" r="11"/><circle class="fg-a" cx="30" cy="92" r="11"/><circle class="fg-a" cx="30" cy="122" r="11"/><circle class="fg-a" cx="30" cy="152" r="11"/><circle class="fg-a" cx="30" cy="182" r="11"/>
+    <g class="fg-t">
+      <text x="14" y="30">Equipamiento obligatorio</text>
+      <text x="30" y="66" text-anchor="middle" class="fg-ink">1</text><text x="30" y="96" text-anchor="middle" class="fg-ink">2</text><text x="30" y="126" text-anchor="middle" class="fg-ink">3</text><text x="30" y="156" text-anchor="middle" class="fg-ink">4</text><text x="30" y="186" text-anchor="middle" class="fg-ink">5</text>
+      <text x="52" y="66">Camiseta con mangas</text>
+      <text x="52" y="96">Pantalones cortos</text>
+      <text x="52" y="126">Medias</text>
+      <text x="52" y="156">Espinilleras</text>
+      <text x="52" y="186">Calzado de fútbol</text>
+      <text x="230" y="126" class="fg-s">cinta del mismo color</text>
+      <text x="230" y="156" class="fg-s">cubiertas por las medias</text>
+      <text x="14" y="220" class="fg-s fg-mute">Protecciones blandas no peligrosas (guantes...): permitidas</text>
+    </g>
+  </svg>

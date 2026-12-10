@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-labelledby="fo-a-t fo-a-d">
+<style><![CDATA[
+.fg-bg{fill:#14161B;}
+.fg-l line,.fg-l rect,.fg-l path{stroke:#D5D8DF; stroke-width:1.6;}
+.fg-goal{fill:#FFC83D;}
+.fg-dot{fill:#FFC83D;}
+.fg-d line{stroke:#FFC83D; stroke-width:1.4;}
+.fg-t text{fill:#FFC83D; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-off{stroke:#FFC83D; stroke-width:1.6; stroke-dasharray:6 5;}
+.fg-gk{fill:#FF6A2B; stroke:#14161B; stroke-width:2;}
+.fg-dfn{fill:#D5D8DF; stroke:#14161B; stroke-width:2;}
+.fg-a{fill:#FFC83D; stroke:#14161B; stroke-width:2;}
+.fg-ring{fill:none; stroke:#FFC83D; stroke-width:1.5; opacity:.55;}
+.fg-ball{fill:#fff; stroke:#14161B; stroke-width:1.5;}
+.fg-arrow{fill:none; stroke:#8E93A0; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.fg-body *{fill:#FFC83D;}
+.fg-arm line{stroke:#5B606C; stroke-width:9; stroke-linecap:round;}
+.fg-t .fg-s{fill:#D5D8DF; font:600 10.5px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-t .fg-mute{fill:#9BA0AC;}
+.fg-t .fg-big{fill:#fff; font:700 22px Oswald,'Arial Narrow','Roboto Condensed',sans-serif;}
+.fg-t .fg-ink{fill:#1A1400; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+]]></style>
+        <title id="fo-a-t">Atacante en posición de fuera de juego</title>
+        <desc id="fo-a-d">Visto desde arriba, el equipo ataca hacia la portería superior. El atacante está más cerca de la línea de meta que el balón y que el penúltimo adversario, así que está en posición de fuera de juego.</desc>
+        <rect class="fg-bg" width="320" height="240" rx="12"/>
+        <rect class="fg-goal" x="130" y="8" width="60" height="8" rx="1.5"/>
+        <g class="fg-l" fill="none"><line x1="16" y1="18" x2="304" y2="18"/></g>
+        <line class="fg-off" x1="16" y1="100" x2="304" y2="100"/>
+        <circle class="fg-gk" cx="160" cy="38" r="9"/>
+        <circle class="fg-dfn" cx="226" cy="100" r="9"/>
+        <circle class="fg-dfn" cx="84" cy="156" r="9"/>
+        <circle class="fg-ring" cx="104" cy="70" r="15"/>
+        <circle class="fg-a" cx="104" cy="70" r="9"/>
+        <circle class="fg-a" cx="186" cy="188" r="9"/>
+        <circle class="fg-ball" cx="170" cy="176" r="5"/>
+        <g class="fg-t"><text x="20" y="116" class="fg-s">penúltimo adversario</text></g>
+        <path class="fg-arrow" d="M300 226V184M294 192L300 184L306 192"/>
+      </svg>

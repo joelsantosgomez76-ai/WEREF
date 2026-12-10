@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 366" width="520" height="366" role="img" aria-labelledby="fcc-t fcc-d">
+<style><![CDATA[
+.fg-bg{fill:#14161B;}
+.fg-l line,.fg-l rect,.fg-l path{stroke:#D5D8DF; stroke-width:1.6;}
+.fg-goal{fill:#FFC83D;}
+.fg-dot{fill:#FFC83D;}
+.fg-d line{stroke:#FFC83D; stroke-width:1.4;}
+.fg-t text{fill:#FFC83D; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-off{stroke:#FFC83D; stroke-width:1.6; stroke-dasharray:6 5;}
+.fg-gk{fill:#FF6A2B; stroke:#14161B; stroke-width:2;}
+.fg-dfn{fill:#D5D8DF; stroke:#14161B; stroke-width:2;}
+.fg-a{fill:#FFC83D; stroke:#14161B; stroke-width:2;}
+.fg-ring{fill:none; stroke:#FFC83D; stroke-width:1.5; opacity:.55;}
+.fg-ball{fill:#fff; stroke:#14161B; stroke-width:1.5;}
+.fg-arrow{fill:none; stroke:#8E93A0; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.fg-body *{fill:#FFC83D;}
+.fg-arm line{stroke:#5B606C; stroke-width:9; stroke-linecap:round;}
+.fg-t .fg-s{fill:#D5D8DF; font:600 10.5px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-t .fg-mute{fill:#9BA0AC;}
+.fg-t .fg-big{fill:#fff; font:700 22px Oswald,'Arial Narrow','Roboto Condensed',sans-serif;}
+.fg-t .fg-ink{fill:#1A1400; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+]]></style>
+    <title id="fcc-t">Campo de fútbol con sus medidas</title>
+    <desc id="fcc-d">Campo visto desde arriba, dibujado sin escala exacta. La línea de banda mide entre 90 y 120 m y la de meta entre 45 y 90 m. El círculo central y el arco del área penal tienen 9,15 m de radio. El área de meta llega a 5,5 m, el punto penal está a 11 m y el área penal llega a 16,5 m.</desc>
+    <rect class="fg-bg" width="520" height="366" rx="14"/>
+    <g class="fg-l" fill="none">
+      <rect x="30" y="34" width="460" height="272"/>
+      <line x1="260" y1="34" x2="260" y2="306"/>
+      <circle cx="260" cy="170" r="36.6"/>
+      <rect x="30" y="89.4" width="66" height="161.2"/><rect x="30" y="133.4" width="22" height="73.2"/>
+      <path d="M96 140.75 A36.6 36.6 0 0 1 96 199.25"/>
+      <rect x="424" y="89.4" width="66" height="161.2"/><rect x="468" y="133.4" width="22" height="73.2"/>
+      <path d="M424 140.75 A36.6 36.6 0 0 0 424 199.25"/>
+    </g>
+    <circle class="fg-dot" cx="260" cy="170" r="2.5"/><circle class="fg-dot" cx="74" cy="170" r="3"/><circle class="fg-dot" cx="446" cy="170" r="3"/>
+    <rect class="fg-goal" x="22" y="155.5" width="8" height="29"/><rect class="fg-goal" x="490" y="155.5" width="8" height="29"/>
+    <g class="fg-d" fill="none">
+      <line x1="30" y1="20" x2="490" y2="20"/><line x1="30" y1="15" x2="30" y2="25"/><line x1="490" y1="15" x2="490" y2="25"/>
+      <line x1="260" y1="170" x2="296.6" y2="170"/>
+      <line x1="30" y1="322" x2="52" y2="322"/><line x1="30" y1="336" x2="74" y2="336"/><line x1="30" y1="350" x2="96" y2="350"/>
+      <line x1="30" y1="318" x2="30" y2="354"/>
+    </g>
+    <g class="fg-t">
+      <text x="260" y="14" text-anchor="middle">Línea de banda: 90–120 m</text>
+      <text x="304" y="164" class="fg-s">9,15 m</text>
+      <text x="60" y="325" class="fg-s">5,5 m</text><text x="82" y="339" class="fg-s">11 m</text><text x="104" y="353" class="fg-s">16,5 m</text>
+      <text x="500" y="340" text-anchor="end" class="fg-s">Línea de meta: 45–90 m</text>
+    </g>
+  </svg>

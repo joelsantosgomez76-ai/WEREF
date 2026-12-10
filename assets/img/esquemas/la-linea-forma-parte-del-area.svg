@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 256" width="460" height="256" role="img" aria-labelledby="fla-t fla-d">
+<style><![CDATA[
+.fg-bg{fill:#14161B;}
+.fg-l line,.fg-l rect,.fg-l path{stroke:#D5D8DF; stroke-width:1.6;}
+.fg-goal{fill:#FFC83D;}
+.fg-dot{fill:#FFC83D;}
+.fg-d line{stroke:#FFC83D; stroke-width:1.4;}
+.fg-t text{fill:#FFC83D; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-off{stroke:#FFC83D; stroke-width:1.6; stroke-dasharray:6 5;}
+.fg-gk{fill:#FF6A2B; stroke:#14161B; stroke-width:2;}
+.fg-dfn{fill:#D5D8DF; stroke:#14161B; stroke-width:2;}
+.fg-a{fill:#FFC83D; stroke:#14161B; stroke-width:2;}
+.fg-ring{fill:none; stroke:#FFC83D; stroke-width:1.5; opacity:.55;}
+.fg-ball{fill:#fff; stroke:#14161B; stroke-width:1.5;}
+.fg-arrow{fill:none; stroke:#8E93A0; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.fg-body *{fill:#FFC83D;}
+.fg-arm line{stroke:#5B606C; stroke-width:9; stroke-linecap:round;}
+.fg-t .fg-s{fill:#D5D8DF; font:600 10.5px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-t .fg-mute{fill:#9BA0AC;}
+.fg-t .fg-big{fill:#fff; font:700 22px Oswald,'Arial Narrow','Roboto Condensed',sans-serif;}
+.fg-t .fg-ink{fill:#1A1400; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+]]></style>
+    <title id="fla-t">La línea forma parte del área</title>
+    <desc id="fla-d">Área penal vista desde arriba. Una falta del defensor cometida sobre la línea del área se sanciona con penal, porque la línea forma parte del área. Un balón situado sobre la línea de meta, sin haberla cruzado por completo, no es gol.</desc>
+    <rect class="fg-bg" width="460" height="256" rx="14"/>
+    <g class="fg-l" fill="none"><line x1="24" y1="40" x2="436" y2="40"/><rect x="69" y="40" width="322" height="132"/><rect x="157" y="40" width="146" height="44"/></g>
+    <rect x="69" y="169" width="322" height="6" fill="#FFC83D" opacity=".35"/>
+    <rect class="fg-goal" x="200.5" y="32" width="59" height="8" rx="1.5"/>
+    <circle class="fg-gk" cx="244" cy="54" r="8"/>
+    <circle class="fg-ball" cx="216" cy="40" r="6"/>
+    <circle class="fg-dfn" cx="292" cy="184" r="9"/>
+    <circle class="fg-a" cx="312" cy="164" r="9"/>
+    <g stroke="#FFC83D" stroke-width="2.4" stroke-linecap="round"><line x1="296" y1="166" x2="306" y2="176"/><line x1="306" y1="166" x2="296" y2="176"/></g>
+    <g class="fg-t">
+      <text x="14" y="26" class="fg-s">Balón sobre la línea de meta: no es gol</text>
+      <text x="230" y="204" text-anchor="middle">falta sobre la línea: PENAL</text>
+      <text x="14" y="228" class="fg-s">La línea pertenece a la zona que delimita</text>
+      <text x="14" y="244" class="fg-s fg-mute">El balón solo sale si cruza la línea por completo</text>
+    </g>
+  </svg>

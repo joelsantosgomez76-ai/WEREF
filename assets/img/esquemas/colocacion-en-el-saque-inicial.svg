@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 262" width="460" height="262" role="img" aria-labelledby="fsi-t fsi-d">
+<style><![CDATA[
+.fg-bg{fill:#14161B;}
+.fg-l line,.fg-l rect,.fg-l path{stroke:#D5D8DF; stroke-width:1.6;}
+.fg-goal{fill:#FFC83D;}
+.fg-dot{fill:#FFC83D;}
+.fg-d line{stroke:#FFC83D; stroke-width:1.4;}
+.fg-t text{fill:#FFC83D; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-off{stroke:#FFC83D; stroke-width:1.6; stroke-dasharray:6 5;}
+.fg-gk{fill:#FF6A2B; stroke:#14161B; stroke-width:2;}
+.fg-dfn{fill:#D5D8DF; stroke:#14161B; stroke-width:2;}
+.fg-a{fill:#FFC83D; stroke:#14161B; stroke-width:2;}
+.fg-ring{fill:none; stroke:#FFC83D; stroke-width:1.5; opacity:.55;}
+.fg-ball{fill:#fff; stroke:#14161B; stroke-width:1.5;}
+.fg-arrow{fill:none; stroke:#8E93A0; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.fg-body *{fill:#FFC83D;}
+.fg-arm line{stroke:#5B606C; stroke-width:9; stroke-linecap:round;}
+.fg-t .fg-s{fill:#D5D8DF; font:600 10.5px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-t .fg-mute{fill:#9BA0AC;}
+.fg-t .fg-big{fill:#fff; font:700 22px Oswald,'Arial Narrow','Roboto Condensed',sans-serif;}
+.fg-t .fg-ink{fill:#1A1400; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+]]></style>
+    <title id="fsi-t">Colocación en el saque inicial</title>
+    <desc id="fsi-d">Campo visto desde arriba. El balón está en el punto central. Todos los jugadores están en su propia mitad, salvo el que saca, y los adversarios están fuera del círculo central, al menos a 9,15 m del balón hasta que entra en juego.</desc>
+    <rect class="fg-bg" width="460" height="262" rx="14"/>
+    <g class="fg-l" fill="none"><rect x="20" y="16" width="420" height="196"/><line x1="20" y1="114" x2="440" y2="114"/><circle cx="230" cy="114" r="46"/></g>
+    <rect class="fg-goal" x="205" y="10" width="50" height="6" rx="1.5"/><rect class="fg-goal" x="205" y="212" width="50" height="6" rx="1.5"/>
+    <circle class="fg-gk" cx="230" cy="28" r="8"/>
+    <circle class="fg-dfn" cx="120" cy="72" r="9"/><circle class="fg-dfn" cx="340" cy="72" r="9"/><circle class="fg-dfn" cx="230" cy="54" r="9"/>
+    <circle class="fg-a" cx="230" cy="130" r="9"/>
+    <circle class="fg-a" cx="140" cy="158" r="9"/><circle class="fg-a" cx="320" cy="158" r="9"/><circle class="fg-a" cx="230" cy="184" r="9"/>
+    <circle class="fg-ball" cx="230" cy="114" r="5"/>
+    <g class="fg-d" fill="none"><line x1="236" y1="114" x2="276" y2="114"/></g>
+    <g class="fg-t">
+      <text x="282" y="110" class="fg-s">9,15 m</text>
+      <text x="14" y="234">Cada uno en su campo; rivales a 9,15 m</text>
+      <text x="14" y="252" class="fg-s">Se puede marcar gol directo, pero solo en la portería rival</text>
+    </g>
+  </svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 236" width="460" height="236" role="img" aria-labelledby="fea-t fea-d">
+<style><![CDATA[
+.fg-bg{fill:#14161B;}
+.fg-l line,.fg-l rect,.fg-l path{stroke:#D5D8DF; stroke-width:1.6;}
+.fg-goal{fill:#FFC83D;}
+.fg-dot{fill:#FFC83D;}
+.fg-d line{stroke:#FFC83D; stroke-width:1.4;}
+.fg-t text{fill:#FFC83D; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-off{stroke:#FFC83D; stroke-width:1.6; stroke-dasharray:6 5;}
+.fg-gk{fill:#FF6A2B; stroke:#14161B; stroke-width:2;}
+.fg-dfn{fill:#D5D8DF; stroke:#14161B; stroke-width:2;}
+.fg-a{fill:#FFC83D; stroke:#14161B; stroke-width:2;}
+.fg-ring{fill:none; stroke:#FFC83D; stroke-width:1.5; opacity:.55;}
+.fg-ball{fill:#fff; stroke:#14161B; stroke-width:1.5;}
+.fg-arrow{fill:none; stroke:#8E93A0; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.fg-body *{fill:#FFC83D;}
+.fg-arm line{stroke:#5B606C; stroke-width:9; stroke-linecap:round;}
+.fg-t .fg-s{fill:#D5D8DF; font:600 10.5px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-t .fg-mute{fill:#9BA0AC;}
+.fg-t .fg-big{fill:#fff; font:700 22px Oswald,'Arial Narrow','Roboto Condensed',sans-serif;}
+.fg-t .fg-ink{fill:#1A1400; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+]]></style>
+    <title id="fea-t">Quién forma el equipo arbitral</title>
+    <desc id="fea-d">Dos grupos. En el terreno de juego: el árbitro principal, dos árbitros asistentes, el cuarto árbitro, dos árbitros asistentes adicionales y el árbitro asistente de reserva. De vídeo: el VAR y al menos un asistente del VAR (AVAR). La decisión final siempre es del árbitro principal.</desc>
+    <rect class="fg-bg" width="460" height="236" rx="14"/>
+    <rect x="14" y="42" width="288" height="158" rx="10" fill="#1F232B"/>
+    <rect x="314" y="42" width="132" height="158" rx="10" fill="#1F232B"/>
+    <g class="fg-t">
+      <text x="14" y="28">Equipo arbitral</text>
+      <text x="28" y="64" class="fg-s fg-mute">EN EL TERRENO DE JUEGO</text>
+      <text x="28" y="88">1</text><text x="48" y="88" class="fg-s">árbitro principal</text>
+      <text x="28" y="110">2</text><text x="48" y="110" class="fg-s">árbitros asistentes</text>
+      <text x="28" y="132">1</text><text x="48" y="132" class="fg-s">cuarto árbitro</text>
+      <text x="28" y="154">2</text><text x="48" y="154" class="fg-s">asistentes adicionales</text>
+      <text x="28" y="176">1</text><text x="48" y="176" class="fg-s">asistente de reserva</text>
+      <text x="328" y="64" class="fg-s fg-mute">DE VÍDEO</text>
+      <text x="328" y="88">1</text><text x="348" y="88" class="fg-s">VAR</text>
+      <text x="328" y="110">1+</text><text x="352" y="110" class="fg-s">AVAR</text>
+      <text x="14" y="222" class="fg-s fg-mute">Se pueden designar todos o solo algunos · decide el árbitro</text>
+    </g>
+  </svg>

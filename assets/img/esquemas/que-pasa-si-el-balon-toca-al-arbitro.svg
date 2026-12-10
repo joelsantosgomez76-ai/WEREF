@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 262" width="460" height="262" role="img" aria-labelledby="fba-t fba-d">
+<style><![CDATA[
+.fg-bg{fill:#14161B;}
+.fg-l line,.fg-l rect,.fg-l path{stroke:#D5D8DF; stroke-width:1.6;}
+.fg-goal{fill:#FFC83D;}
+.fg-dot{fill:#FFC83D;}
+.fg-d line{stroke:#FFC83D; stroke-width:1.4;}
+.fg-t text{fill:#FFC83D; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-off{stroke:#FFC83D; stroke-width:1.6; stroke-dasharray:6 5;}
+.fg-gk{fill:#FF6A2B; stroke:#14161B; stroke-width:2;}
+.fg-dfn{fill:#D5D8DF; stroke:#14161B; stroke-width:2;}
+.fg-a{fill:#FFC83D; stroke:#14161B; stroke-width:2;}
+.fg-ring{fill:none; stroke:#FFC83D; stroke-width:1.5; opacity:.55;}
+.fg-ball{fill:#fff; stroke:#14161B; stroke-width:1.5;}
+.fg-arrow{fill:none; stroke:#8E93A0; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.fg-body *{fill:#FFC83D;}
+.fg-arm line{stroke:#5B606C; stroke-width:9; stroke-linecap:round;}
+.fg-t .fg-s{fill:#D5D8DF; font:600 10.5px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-t .fg-mute{fill:#9BA0AC;}
+.fg-t .fg-big{fill:#fff; font:700 22px Oswald,'Arial Narrow','Roboto Condensed',sans-serif;}
+.fg-t .fg-ink{fill:#1A1400; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+]]></style>
+    <title id="fba-t">Qué pasa si el balón toca al árbitro</title>
+    <desc id="fba-d">Esquema de decisión: el balón toca al árbitro y sigue en el campo. Si después hay un ataque prometedor, el balón entra directamente en la portería o cambia la posesión, se detiene el juego y se reanuda con balón a tierra. Si no ocurre nada de eso, el juego sigue.</desc>
+    <rect class="fg-bg" width="460" height="262" rx="14"/>
+    <rect x="20" y="20" width="420" height="34" rx="8" fill="#1F232B" stroke="#D5D8DF" stroke-width="1.2"/>
+    <g fill="none" stroke="#2E333D" stroke-width="1.2">
+      <rect x="20" y="88" width="130" height="30" rx="15"/><rect x="160" y="88" width="140" height="30" rx="15"/><rect x="310" y="88" width="130" height="30" rx="15"/>
+    </g>
+    <path class="fg-arrow" d="M230 56 V82M225 76 L230 82 L235 76"/>
+    <path class="fg-arrow" d="M150 122 Q120 140 120 160M115 154 L120 160 L125 154"/>
+    <path class="fg-arrow" d="M310 122 Q340 140 340 160M335 154 L340 160 L345 154"/>
+    <rect x="20" y="164" width="200" height="54" rx="8" fill="#FFC83D"/>
+    <rect x="240" y="164" width="200" height="54" rx="8" fill="#1F232B" stroke="#D5D8DF" stroke-width="1.2"/>
+    <g class="fg-t">
+      <text x="230" y="42" text-anchor="middle" class="fg-s">El balón toca al árbitro y sigue en el campo</text>
+      <text x="85" y="107" text-anchor="middle" class="fg-s">ataque prometedor</text>
+      <text x="230" y="107" text-anchor="middle" class="fg-s">entra en la portería</text>
+      <text x="375" y="107" text-anchor="middle" class="fg-s">cambia la posesión</text>
+      <text x="96" y="142" text-anchor="end" class="fg-s fg-mute">alguno: sí</text>
+      <text x="364" y="142" class="fg-s fg-mute">ninguno</text>
+      <text x="120" y="187" text-anchor="middle" class="fg-ink">SE PARA EL JUEGO</text>
+      <text x="120" y="205" text-anchor="middle" class="fg-ink">balón a tierra</text>
+      <text x="340" y="187" text-anchor="middle">EL JUEGO SIGUE</text>
+      <text x="340" y="205" text-anchor="middle" class="fg-s">como un rebote en el poste</text>
+      <text x="14" y="246" class="fg-s fg-mute">Si sale del campo: saque de banda, de meta o de esquina</text>
+    </g>
+  </svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 170" width="520" height="170" role="img" aria-labelledby="ft-t ft-d">
+<style><![CDATA[
+.fg-bg{fill:#14161B;}
+.fg-l line,.fg-l rect,.fg-l path{stroke:#D5D8DF; stroke-width:1.6;}
+.fg-goal{fill:#FFC83D;}
+.fg-dot{fill:#FFC83D;}
+.fg-d line{stroke:#FFC83D; stroke-width:1.4;}
+.fg-t text{fill:#FFC83D; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-off{stroke:#FFC83D; stroke-width:1.6; stroke-dasharray:6 5;}
+.fg-gk{fill:#FF6A2B; stroke:#14161B; stroke-width:2;}
+.fg-dfn{fill:#D5D8DF; stroke:#14161B; stroke-width:2;}
+.fg-a{fill:#FFC83D; stroke:#14161B; stroke-width:2;}
+.fg-ring{fill:none; stroke:#FFC83D; stroke-width:1.5; opacity:.55;}
+.fg-ball{fill:#fff; stroke:#14161B; stroke-width:1.5;}
+.fg-arrow{fill:none; stroke:#8E93A0; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.fg-body *{fill:#FFC83D;}
+.fg-arm line{stroke:#5B606C; stroke-width:9; stroke-linecap:round;}
+.fg-t .fg-s{fill:#D5D8DF; font:600 10.5px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-t .fg-mute{fill:#9BA0AC;}
+.fg-t .fg-big{fill:#fff; font:700 22px Oswald,'Arial Narrow','Roboto Condensed',sans-serif;}
+.fg-t .fg-ink{fill:#1A1400; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+]]></style>
+    <title id="ft-t">Línea de tiempo de un partido</title>
+    <desc id="ft-d">Dos tiempos iguales de 45 minutos separados por un descanso de hasta 15 minutos. Al final de cada tiempo se añade el tiempo perdido. Si hay prórroga, son dos períodos iguales de no más de 15 minutos.</desc>
+    <rect class="fg-bg" width="520" height="170" rx="14"/>
+    <rect x="24" y="44" width="190" height="36" rx="6" fill="#FFC83D"/><rect x="214" y="44" width="22" height="36" fill="#FF6A2B"/>
+    <rect x="236" y="44" width="48" height="36" rx="6" fill="none" stroke="#D5D8DF" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect x="284" y="44" width="190" height="36" rx="6" fill="#FFC83D"/><rect x="474" y="44" width="22" height="36" fill="#FF6A2B"/>
+    <g class="fg-t">
+      <text x="119" y="67" text-anchor="middle" class="fg-ink">1.er tiempo · 45 min</text>
+      <text x="379" y="67" text-anchor="middle" class="fg-ink">2.º tiempo · 45 min</text>
+      <text x="260" y="104" text-anchor="middle" class="fg-s">descanso: hasta 15 min</text>
+      <text x="225" y="30" text-anchor="middle" class="fg-s">+ tiempo añadido</text>
+      <text x="508" y="30" text-anchor="end" class="fg-s">+ tiempo añadido</text>
+      <text x="24" y="146" class="fg-s">Si hace falta ganador: prórroga de 2 períodos iguales de no más de 15 min.</text>
+    </g>
+  </svg>

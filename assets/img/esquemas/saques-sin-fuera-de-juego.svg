@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 266" width="460" height="266" role="img" aria-labelledby="fsf-t fsf-d">
+<style><![CDATA[
+.fg-bg{fill:#14161B;}
+.fg-l line,.fg-l rect,.fg-l path{stroke:#D5D8DF; stroke-width:1.6;}
+.fg-goal{fill:#FFC83D;}
+.fg-dot{fill:#FFC83D;}
+.fg-d line{stroke:#FFC83D; stroke-width:1.4;}
+.fg-t text{fill:#FFC83D; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-off{stroke:#FFC83D; stroke-width:1.6; stroke-dasharray:6 5;}
+.fg-gk{fill:#FF6A2B; stroke:#14161B; stroke-width:2;}
+.fg-dfn{fill:#D5D8DF; stroke:#14161B; stroke-width:2;}
+.fg-a{fill:#FFC83D; stroke:#14161B; stroke-width:2;}
+.fg-ring{fill:none; stroke:#FFC83D; stroke-width:1.5; opacity:.55;}
+.fg-ball{fill:#fff; stroke:#14161B; stroke-width:1.5;}
+.fg-arrow{fill:none; stroke:#8E93A0; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+.fg-body *{fill:#FFC83D;}
+.fg-arm line{stroke:#5B606C; stroke-width:9; stroke-linecap:round;}
+.fg-t .fg-s{fill:#D5D8DF; font:600 10.5px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+.fg-t .fg-mute{fill:#9BA0AC;}
+.fg-t .fg-big{fill:#fff; font:700 22px Oswald,'Arial Narrow','Roboto Condensed',sans-serif;}
+.fg-t .fg-ink{fill:#1A1400; font:700 12px 'JetBrains Mono',ui-monospace,Menlo,Consolas,'DejaVu Sans Mono',monospace;}
+]]></style>
+    <title id="fsf-t">Saques sin fuera de juego</title>
+    <desc id="fsf-d">Tres esquemas: en un saque de meta, en un saque de banda y en un saque de esquina, un atacante situado por delante del penúltimo defensor recibe el balón directamente del saque y no hay fuera de juego.</desc>
+    <rect class="fg-bg" width="460" height="266" rx="14"/>
+    <g class="fg-t"><text x="14" y="26">Recibe directamente del saque: no hay fuera de juego</text></g>
+    <g transform="translate(10 56)">
+      <rect class="fg-l" x="0" y="0" width="140" height="160" fill="none" stroke="#D5D8DF" stroke-width="1.6"/>
+      <rect class="fg-goal" x="52" y="-3" width="36" height="4" rx="1"/>
+      <g class="fg-l" fill="none"><rect x="45" y="140" width="50" height="20"/></g>
+      <line class="fg-off" x1="0" y1="56" x2="140" y2="56"/>
+      <circle class="fg-gk" cx="70" cy="10" r="7"/><circle class="fg-dfn" cx="28" cy="56" r="7"/><circle class="fg-dfn" cx="108" cy="62" r="7"/>
+      <circle class="fg-a" cx="56" cy="36" r="8"/>
+      <circle class="fg-ball" cx="70" cy="148" r="4"/>
+      <path class="fg-arrow" d="M70 140 Q36 100 57 48M50.6 52.9 L57 48 L58 56"/>
+      <g class="fg-t"><text x="0" y="178" class="fg-s">Saque de meta</text></g>
+    </g>
+    <g transform="translate(160 56)">
+      <rect x="0" y="0" width="140" height="160" fill="none" stroke="#D5D8DF" stroke-width="1.6"/>
+      <rect class="fg-goal" x="52" y="-3" width="36" height="4" rx="1"/>
+      <line x1="140" y1="0" x2="140" y2="160" stroke="#F4F2EA" stroke-width="3"/>
+      <line class="fg-off" x1="0" y1="62" x2="140" y2="62"/>
+      <circle class="fg-gk" cx="70" cy="10" r="7"/><circle class="fg-dfn" cx="36" cy="62" r="7"/><circle class="fg-dfn" cx="92" cy="70" r="7"/>
+      <circle class="fg-a" cx="100" cy="38" r="8"/>
+      <circle class="fg-a" cx="146" cy="118" r="8"/>
+      <circle class="fg-ball" cx="140" cy="108" r="4"/>
+      <path class="fg-arrow" d="M134 102 Q124 66 105 48M106.4 55.6 L105 48 L111.8 49.7"/>
+      <g class="fg-t"><text x="0" y="178" class="fg-s">Saque de banda</text></g>
+    </g>
+    <g transform="translate(310 56)">
+      <rect x="0" y="0" width="140" height="160" fill="none" stroke="#D5D8DF" stroke-width="1.6"/>
+      <rect class="fg-goal" x="52" y="-3" width="36" height="4" rx="1"/>
+      <line class="fg-off" x1="0" y1="30" x2="140" y2="30"/>
+      <circle class="fg-gk" cx="70" cy="9" r="7"/><circle class="fg-dfn" cx="44" cy="30" r="7"/><circle class="fg-dfn" cx="70" cy="48" r="7"/>
+      <circle class="fg-a" cx="96" cy="17" r="8"/>
+      <circle class="fg-ball" cx="135" cy="5" r="4"/>
+      <path class="fg-arrow" d="M130 12 Q122 32 105 24M108.7 30.5 L105 24 L113 23.2"/>
+      <g class="fg-t"><text x="0" y="178" class="fg-s">Saque de esquina</text></g>
+    </g>
+    <g class="fg-t"><text x="14" y="256" class="fg-s fg-mute">Línea discontinua: penúltimo defensor · amarillo: atacantes</text></g>
+  </svg>
