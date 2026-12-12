@@ -1738,6 +1738,7 @@ function questionDedupeKey(q){
 function duplicateQuestionIds(){
   const groups = {};
   allQuestionsAdmin().forEach(q => {
+    if(q.draft) return;   // una retirada no cuenta como duplicada de la que sigue en juego
     const key = questionDedupeKey(q);
     if(!key) return;
     (groups[key] = groups[key] || []).push(q.id);
@@ -4716,13 +4717,13 @@ function filteredDbList(opts){
   else if(f.difficulty === 'normal') list = list.filter(q => q.difficulty !== 'hard');
   if(f.myOnly) list = list.filter(q => q.source === 'user');
   if(opts.skipStatus){ /* sin filtrar por estado (para los contadores) */ }
-  else if(f.status === 'attention'){ const dups = duplicateQuestionIds(); list = list.filter(q => (STATE.reports[q.id]||0) > 0 || dups.has(q.id) || dbReviewState(q.id) === 'fix'); }
+  else if(f.status === 'attention'){ const dups = duplicateQuestionIds(); list = list.filter(q => !q.draft && ((STATE.reports[q.id]||0) > 0 || dups.has(q.id) || dbReviewState(q.id) === 'fix')); }
   else if(f.status === 'draft') list = list.filter(q => !!q.draft);
-  else if(f.status === 'pending') list = list.filter(q => !STATE.storage.reviewed[q.id]);
-  else if(f.status === 'reviewed') list = list.filter(q => !!STATE.storage.reviewed[q.id]);
+  else if(f.status === 'pending') list = list.filter(q => !q.draft && !STATE.storage.reviewed[q.id]);   // las retiradas solo salen en «Retiradas» (y en «Todas»)
+  else if(f.status === 'reviewed') list = list.filter(q => !q.draft && !!STATE.storage.reviewed[q.id]);
   if(opts.skipStatus){ }
-  else if(f.reviewStatus === 'reviewed') list = list.filter(q => !!STATE.storage.reviewed[q.id]);
-  else if(f.reviewStatus === 'pending') list = list.filter(q => !STATE.storage.reviewed[q.id]);
+  else if(f.reviewStatus === 'reviewed') list = list.filter(q => !q.draft && !!STATE.storage.reviewed[q.id]);
+  else if(f.reviewStatus === 'pending') list = list.filter(q => !q.draft && !STATE.storage.reviewed[q.id]);
   if(f.search && f.search.trim()){
     const s = f.search.trim().toLowerCase();
     const numQuery = /^#\d+$/.test(s) ? parseInt(s.slice(1), 10) : null;
@@ -5016,15 +5017,15 @@ function databaseView(){
   }).join('');
 
   // Contadores cruzados: los de estado respetan la regla elegida y los de regla respetan el estado elegido.
-  const reviewedCount = all.filter(q => STATE.storage.reviewed[q.id]).length;
-  const attentionCount = all.filter(q => (STATE.reports[q.id] || 0) > 0 || dupIds.has(q.id) || dbReviewState(q.id) === 'fix').length;
+  const reviewedCount = all.filter(q => !q.draft && STATE.storage.reviewed[q.id]).length;
+  const attentionCount = all.filter(q => !q.draft && ((STATE.reports[q.id] || 0) > 0 || dupIds.has(q.id) || dbReviewState(q.id) === 'fix')).length;
   const draftCount = all.filter(q => q.draft).length;
   const noStatus = filteredDbList({ skipStatus: true });
   const noLaw = filteredDbList({ skipLaw: true });
   const sAll = noStatus.length;
-  const sReviewed = noStatus.filter(q => STATE.storage.reviewed[q.id]).length;
-  const sPending = sAll - sReviewed;
-  const sAttention = noStatus.filter(q => (STATE.reports[q.id] || 0) > 0 || dupIds.has(q.id) || dbReviewState(q.id) === 'fix').length;
+  const sReviewed = noStatus.filter(q => !q.draft && STATE.storage.reviewed[q.id]).length;
+  const sPending = noStatus.filter(q => !q.draft && !STATE.storage.reviewed[q.id]).length;
+  const sAttention = noStatus.filter(q => !q.draft && ((STATE.reports[q.id] || 0) > 0 || dupIds.has(q.id) || dbReviewState(q.id) === 'fix')).length;
   const sDraft = noStatus.filter(q => q.draft).length;
   const lawsCount = {};
   for(let i = 1; i <= 17; i++) lawsCount[i] = 0;
