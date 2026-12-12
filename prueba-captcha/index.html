@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prueba de verificación | WEREF</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F1013;color:#fff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  main{max-width:360px;width:100%}
+  h1{font-size:18px;font-weight:600;margin:0 0 28px}
+  #estado{font-size:30px;font-weight:700;margin:0 0 12px}
+  #detalle{font-size:15px;line-height:1.5;color:#B8BBC2;margin:0 0 28px}
+  button{font:inherit;font-weight:600;background:#FF6A2B;color:#0F1013;border:0;border-radius:12px;padding:14px 22px;width:100%;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <h1>WEREF · Prueba de verificación</h1>
+  <p id="estado" role="status">Comprobando…</p>
+  <p id="detalle">No tienes que tocar nada.</p>
+  <div id="ts"></div>
+  <button type="button" id="otra">Probar otra vez</button>
+</main>
+<script src="/assets/js/prueba-captcha.js?v=1"></script>
+</body>
+</html>

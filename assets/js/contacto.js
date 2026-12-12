@@ -1,7 +1,8 @@
-/* WEREF · página de contacto: validación en línea, motivo, envío a Supabase. */
+/* WEREF · página de contacto: validación en línea, motivo, hCaptcha invisible y envío a Supabase. */
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
+  var HCAPTCHA_SITEKEY = '0f20c5a4-5778-4826-bea2-d9c65116a0e4';
   var MOTIVOS = { error: 'Error en una pregunta', sugerencia: 'Sugerencia', cuenta: 'Problema con mi cuenta', privacidad: 'Privacidad y datos', colaboraciones: 'Colaboraciones' };
   var f = {
     form: $('ct-form'), name: $('ct-name'), email: $('ct-email'), motivo: $('ct-motivo'), ref: $('ct-ref'), refRow: $('ct-ref-row'),
@@ -44,6 +45,34 @@
   });
   f.privacy.addEventListener('change', function(){ if(f.privacy.checked) clearErr(f.privacy); });
 
+  /* hCaptcha: se descarga solo cuando hace falta, en modo invisible */
+  var hcReady = false, hcLoading = false, hcWidget = null;
+  window.onHcaptchaApiLoad = function(){ hcReady = true; };
+  function loadHc(){
+    if(hcLoading) return; hcLoading = true;
+    var s = document.createElement('script');
+    s.src = 'https://js.hcaptcha.com/1/api.js?onload=onHcaptchaApiLoad&render=explicit'; s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function(ev){ window.addEventListener(ev, loadHc, { once: true, passive: true }); });
+  function captcha(){
+    loadHc();
+    return new Promise(function(resolve){
+      var tries = 0;
+      (function wait(){
+        if(hcReady && typeof hcaptcha !== 'undefined'){
+          try{
+            if(hcWidget === null){ hcWidget = hcaptcha.render('ct-hcaptcha', { sitekey: HCAPTCHA_SITEKEY, size: 'invisible' }); }
+            hcaptcha.execute(hcWidget, { async: true }).then(function(r){ resolve(r && r.response ? r.response : null); }, function(){ resolve(null); });
+          }catch(e){ resolve(null); }
+          return;
+        }
+        if(++tries > 100) return resolve(null);
+        setTimeout(wait, 100);
+      })();
+    });
+  }
+
   function showStatus(text, withMail){
     f.status.innerHTML = '';
     f.status.appendChild(document.createTextNode(text + ' '));
@@ -59,7 +88,8 @@
     var ok = [f.name, f.email, f.motivo, f.message, f.privacy].map(check).every(Boolean);
     if(!ok){ var first = f.form.querySelector('[aria-invalid]'); if(first) first.focus(); return; }
     loading(true);
-    Promise.resolve().then(function(){
+    captcha().then(function(token){
+      if(!token){ loading(false); showStatus('No se pudo completar la verificación de seguridad. Inténtalo de nuevo o escríbenos a', true); return; }
       var row = { name: f.name.value.trim(), email: f.email.value.trim(), message: f.message.value.trim(), motivo: f.motivo.value, referencia: (f.motivo.value === 'error' ? f.ref.value.trim() : '') || null };
       return supabaseClient.from('contact_messages').insert(row).then(function(res){
         var err = res && res.error;

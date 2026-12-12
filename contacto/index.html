@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://czirvwezjwxubsuyafgx.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net; font-src 'self'; connect-src 'self' https://czirvwezjwxubsuyafgx.supabase.co wss://czirvwezjwxubsuyafgx.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://czirvwezjwxubsuyafgx.supabase.co blob: https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://js.hcaptcha.com https://*.hcaptcha.com; style-src 'self' 'unsafe-inline' https://*.hcaptcha.com; img-src 'self' data: blob: https://czirvwezjwxubsuyafgx.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://*.hcaptcha.com; font-src 'self'; connect-src 'self' https://czirvwezjwxubsuyafgx.supabase.co wss://czirvwezjwxubsuyafgx.supabase.co https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://hcaptcha.com https://*.hcaptcha.com; frame-src https://hcaptcha.com https://*.hcaptcha.com https://czirvwezjwxubsuyafgx.supabase.co blob: https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'">
 <script src="/assets/js/boot.js?v=226b8849"></script>
 <title>Contacto | WEREF</title>
 <meta name="description" content="¿Tienes dudas, sugerencias o has encontrado un error en las preguntas? Escríbenos desde este formulario.">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/guia.css?v=dfc74b81">
 <script src="/assets/js/vendor/supabase-2.117.3.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R"></script>
 <script src="/assets/js/supabase-init.js"></script>
-<script src="/assets/js/contacto.js?v=57f5e990" defer></script>
+<script src="/assets/js/contacto.js?v=fcb212b4" defer></script>
 <script src="/assets/js/consent.js?v=431831b6" defer></script>
 </head>
 <body class="hm gd ct">
@@ -127,9 +127,11 @@
           <label for="ct-privacy">He le&iacute;do la <a href="/politica-privacidad/" target="_blank" rel="noopener">Pol&iacute;tica de Privacidad</a>.</label>
         </div>
         <p class="ct-err" data-for="ct-privacy" hidden></p>
+        <div id="ct-hcaptcha"></div>
         <button type="submit" class="btn btn-yellow ct-submit" id="ct-submit"><span class="ct-spin" aria-hidden="true"></span><span class="ct-submit-t">Enviar mensaje</span></button>
         <div class="ct-status" id="ct-status" role="alert" hidden></div>
         <p class="ct-legal"><strong>Responsable:</strong> OBRES I SERVEIS BALSARENY SL. <strong>Finalidad:</strong> responder a tu consulta. <strong>Legitimaci&oacute;n:</strong> inter&eacute;s leg&iacute;timo. <strong>Destinatarios:</strong> no se ceden datos, salvo a proveedores t&eacute;cnicos. <strong>Derechos:</strong> acceso, rectificaci&oacute;n, supresi&oacute;n y otros, como se explica en la Pol&iacute;tica de Privacidad. M&aacute;s informaci&oacute;n en la <a href="/politica-privacidad/">Pol&iacute;tica de Privacidad</a>.</p>
+        <p class="ct-legal ct-hc">Protegido por hCaptcha &middot; <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener">Privacidad</a> &middot; <a href="https://www.hcaptcha.com/terms" target="_blank" rel="noopener">T&eacute;rminos</a></p>
       </form>
     </div>
   </section>
