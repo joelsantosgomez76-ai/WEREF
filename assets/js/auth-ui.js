@@ -2,7 +2,7 @@
    y el modal de la portada. Necesita supabase-init.js y auth.js. */
 (function(){
   'use strict';
-  var HC_SITEKEY = '0f20c5a4-5778-4826-bea2-d9c65116a0e4';
+  var TS_SITEKEY = '0x4AAAAAAGsfL1vcTj3_H82x';   // clave pública
   var CAPTCHA_FAIL = 'No se pudo completar la verificación de seguridad. Inténtalo de nuevo.';
   var VERIFY_KEY = 'weref_verify_email';
   var REQS = [
@@ -24,23 +24,32 @@
   function $(root, sel){ return root.querySelector(sel); }
   function maxBirth(){ var d = new Date(); d.setFullYear(d.getFullYear() - 14); return d.toISOString().slice(0, 10); }
 
-  /* ---- hCaptcha invisible, cargado solo cuando hace falta ---- */
-  var hc = { ready: false, loading: false, widget: null, host: null };
-  window.onWerefHcLoad = function(){ hc.ready = true; };
-  function loadHc(){
-    if(hc.loading) return; hc.loading = true;
-    var s = document.createElement('script'); s.src = 'https://js.hcaptcha.com/1/api.js?onload=onWerefHcLoad&render=explicit'; s.async = true; s.defer = true;
+  /* ---- Cloudflare Turnstile (modo invisible), cargado solo cuando hace falta ---- */
+  var ts = { loading: false, widget: null };
+  function loadTs(){
+    if(ts.loading || window.turnstile) return; ts.loading = true;
+    var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true; s.defer = true;
+    s.onerror = function(){ ts.loading = false; s.remove(); };   // si falla la carga, el siguiente intento vuelve a probar
     document.head.appendChild(s);
   }
+  /* cada intento usa un widget nuevo: el token de Turnstile solo sirve una vez */
   function captcha(host){
-    loadHc();
+    loadTs();
     return new Promise(function(resolve){
       var n = 0;
       (function wait(){
-        if(hc.ready && typeof hcaptcha !== 'undefined'){
+        if(window.turnstile){
           try{
-            if(hc.widget === null || hc.host !== host){ host.innerHTML = ''; hc.widget = hcaptcha.render(host, { sitekey: HC_SITEKEY, size: 'invisible' }); hc.host = host; }
-            hcaptcha.execute(hc.widget, { async: true }).then(function(r){ resolve(r && r.response ? r.response : null); }, function(){ resolve(null); });
+            if(ts.widget !== null){ try{ window.turnstile.remove(ts.widget); }catch(e){} ts.widget = null; }
+            host.innerHTML = '';
+            var limit = setTimeout(function(){ done(null); }, 20000);
+            var done = function(token){ clearTimeout(limit); resolve(token || null); };
+            ts.widget = window.turnstile.render(host, {
+              sitekey: TS_SITEKEY,
+              callback: done,
+              'error-callback': function(){ done(null); return true; },
+              'timeout-callback': function(){ done(null); }
+            });
           }catch(e){ resolve(null); }
           return;
         }
@@ -77,7 +86,7 @@
         '<form data-form novalidate>' + field('au-email', 'Correo electrónico', 'email', 'autocomplete="email" maxlength="254" required') + passwordField('au-pass', 'Contraseña', 'current-password', false) +
         '<div class="au-row-sp"><label class="au-check" style="margin:0"><input type="checkbox" id="au-remember" checked><span>Mantener la sesión iniciada</span></label><button type="button" class="au-link" data-go="recover">¿Olvidaste tu contraseña?</button></div>' +
         '<div class="au-hc-box" data-hc></div><button type="submit" class="au-submit"><span class="au-spin" aria-hidden="true"></span><span data-st>Entrar</span></button><div data-status></div></form>' +
-        '<p class="au-note">Protegido por hCaptcha · <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener">Privacidad</a> · <a href="https://www.hcaptcha.com/terms" target="_blank" rel="noopener">Términos</a></p>' +
+        '<p class="au-note">Protegido por Cloudflare Turnstile · <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Privacidad</a></p>' +
         '<div class="au-switch">¿Todavía no tienes cuenta? <button type="button" class="au-link" data-go="register">Regístrate</button></div>';
     } else if(mode === 'register'){
       body = '<h1 class="au-title">Crear cuenta</h1><p class="au-sub">Cuatro datos y empiezas. Es gratis y sin tarjeta.</p>' +
@@ -89,7 +98,7 @@
         '<label class="au-check"><input type="checkbox" id="au-terms"><span>He leído y acepto los <a href="/terminos-de-uso/" target="_blank" rel="noopener">Términos de Uso</a> y la <a href="/politica-privacidad/" target="_blank" rel="noopener">Política de Privacidad</a>. <span class="au-req" title="Obligatorio">*</span></span></label><p class="au-msg bad" data-m="au-terms" hidden></p>' +
         '<label class="au-check opt"><input type="checkbox" id="au-news"><span>Quiero recibir novedades de WEREF: cambios en las reglas, nuevas funciones y consejos para el examen.</span></label>' +
         '<div class="au-hc-box" data-hc></div><button type="submit" class="au-submit"><span class="au-spin" aria-hidden="true"></span><span data-st>Crear cuenta</span></button><div data-status></div></form>' +
-        '<p class="au-note">Protegido por hCaptcha · <a href="https://www.hcaptcha.com/privacy" target="_blank" rel="noopener">Privacidad</a> · <a href="https://www.hcaptcha.com/terms" target="_blank" rel="noopener">Términos</a></p>' +
+        '<p class="au-note">Protegido por Cloudflare Turnstile · <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Privacidad</a></p>' +
         '<div class="au-switch">¿Ya tienes cuenta? <button type="button" class="au-link" data-go="login">Inicia sesión</button></div>';
     } else if(mode === 'recover'){
       body = '<h1 class="au-title">Recuperar contraseña</h1><p class="au-sub">Te enviaremos un enlace a tu correo para crear una nueva contraseña.</p>' +
